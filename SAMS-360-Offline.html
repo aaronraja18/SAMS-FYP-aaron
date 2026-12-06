@@ -1,0 +1,2315 @@
+<!DOCTYPE html>
+<html lang="en" class="dark"><head><script>window.onerror = function(msg, url, line) { window.parent.postMessage({type: 'iframeError', error: msg + ' (Line: ' + line + ')'}, '*'); return false; };</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#0B192C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="SAMS 360 – Smart Student-Athlete Management System | UPSI FYP Innovation">
+  <title>SAMS 360 – Smart Student-Athlete Management System</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: { 950: '#060F1D', 900: '#0B192C', 800: '#112642', 700: '#1A365D' },
+            emerald: { 400: '#34D399', 500: '#10B981', 600: '#059669' },
+            electric: { 400: '#38BDF8', 500: '#0EA5E9', 600: '#0284C7' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+  <!-- html2canvas for Card Image Export -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js" crossorigin="anonymous"></script>
+  <!-- MediaPipe Pose (Low-spec optimized) -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/pose.js" crossorigin="anonymous"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+    body { font-family: 'Inter', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    .sports-bg-pattern {
+      background-image: radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.14) 0%, transparent 40%),
+                        radial-gradient(circle at 85% 80%, rgba(16, 185, 129, 0.14) 0%, transparent 40%);
+    }
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); }
+      50% { box-shadow: 0 0 24px 4px rgba(14, 165, 233, 0.35); }
+    }
+    .animate-glow { animation: pulseGlow 2.8s infinite; }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop { animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, system-ui, -apple-system, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.inset-x-0{left:0px;right:0px}.right-4{right:1rem}.top-0{top:0px}.top-4{top:1rem}.bottom-0{bottom:0px}.z-50{z-index:50}.z-\[60\]{z-index:60}.z-30{z-index:30}.z-40{z-index:40}.col-span-2{grid-column:span 2 / span 2}.mx-auto{margin-left:auto;margin-right:auto}.my-8{margin-top:2rem;margin-bottom:2rem}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-6{margin-bottom:1.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-3{margin-bottom:0.75rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.aspect-video{aspect-ratio:16 / 9}.h-11{height:2.75rem}.h-2{height:0.5rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-10{height:2.5rem}.h-48{height:12rem}.h-full{height:100%}.h-12{height:3rem}.h-9{height:2.25rem}.h-screen{height:100vh}.max-h-\[420px\]{max-height:420px}.max-h-\[85vh\]{max-height:85vh}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-2{width:0.5rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-full{width:100%}.w-10{width:2.5rem}.w-12{width:3rem}.w-9{width:2.25rem}.min-w-0{min-width:0px}.max-w-7xl{max-width:80rem}.max-w-sm{max-width:24rem}.max-w-5xl{max-width:64rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.max-w-2xl{max-width:42rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes ping{75%, 100%{transform:scale(2);opacity:0}}.animate-ping{animation:ping 1s cubic-bezier(0, 0, 0.2, 1) infinite}.cursor-pointer{cursor:pointer}.list-disc{list-style-type:disc}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.justify-around{justify-content:space-around}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-8{gap:2rem}.gap-2\.5{gap:0.625rem}.gap-6{gap:1.5rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded{border-radius:0.25rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-r{border-right-width:1px}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-electric-500\/20{border-color:rgb(14 165 233 / 0.2)}.border-electric-500\/30{border-color:rgb(14 165 233 / 0.3)}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-navy-700{--tw-border-opacity:1;border-color:rgb(26 54 93 / var(--tw-border-opacity, 1))}.border-rose-500\/25{border-color:rgb(244 63 94 / 0.25)}.border-electric-400\/30{border-color:rgb(56 189 248 / 0.3)}.border-electric-400\/40{border-color:rgb(56 189 248 / 0.4)}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-amber-500\/15{background-color:rgb(245 158 11 / 0.15)}.bg-electric-500{--tw-bg-opacity:1;background-color:rgb(14 165 233 / var(--tw-bg-opacity, 1))}.bg-electric-500\/10{background-color:rgb(14 165 233 / 0.1)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/15{background-color:rgb(16 185 129 / 0.15)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-200\/80{background-color:rgb(226 232 240 / 0.8)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-electric-500\/15{background-color:rgb(14 165 233 / 0.15)}.bg-navy-900{--tw-bg-opacity:1;background-color:rgb(11 25 44 / var(--tw-bg-opacity, 1))}.bg-navy-950{--tw-bg-opacity:1;background-color:rgb(6 15 29 / var(--tw-bg-opacity, 1))}.bg-rose-500\/10{background-color:rgb(244 63 94 / 0.1)}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-electric-500\/20{background-color:rgb(14 165 233 / 0.2)}.bg-navy-800{--tw-bg-opacity:1;background-color:rgb(17 38 66 / var(--tw-bg-opacity, 1))}.bg-navy-950\/80{background-color:rgb(6 15 29 / 0.8)}.bg-rose-500\/15{background-color:rgb(244 63 94 / 0.15)}.bg-white\/10{background-color:rgb(255 255 255 / 0.1)}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.bg-white\/85{background-color:rgb(255 255 255 / 0.85)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-electric-500{--tw-gradient-from:#0EA5E9 var(--tw-gradient-from-position);--tw-gradient-to:rgb(14 165 233 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-500{--tw-gradient-from:#10B981 var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 185 129 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-navy-900{--tw-gradient-from:#0B192C var(--tw-gradient-from-position);--tw-gradient-to:rgb(11 25 44 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-electric-600{--tw-gradient-to:rgb(2 132 199 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0284C7 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-navy-800{--tw-gradient-to:rgb(17 38 66 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #112642 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-electric-500{--tw-gradient-to:#0EA5E9 var(--tw-gradient-to-position)}.to-emerald-500{--tw-gradient-to:#10B981 var(--tw-gradient-to-position)}.to-emerald-600{--tw-gradient-to:#059669 var(--tw-gradient-to-position)}.to-emerald-900{--tw-gradient-to:#064e3b var(--tw-gradient-to-position)}.bg-clip-text{-webkit-background-clip:text;background-clip:text}.object-cover{object-fit:cover}.p-1{padding:0.25rem}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pr-1{padding-right:0.25rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pb-20{padding-bottom:5rem}.pb-3{padding-bottom:0.75rem}.pl-5{padding-left:1.25rem}.text-center{text-align:center}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[10px\]{font-size:10px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.leading-none{line-height:1}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-electric-500{--tw-text-opacity:1;color:rgb(14 165 233 / var(--tw-text-opacity, 1))}.text-electric-600{--tw-text-opacity:1;color:rgb(2 132 199 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-500{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-navy-900{--tw-text-opacity:1;color:rgb(11 25 44 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-transparent{color:transparent}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-purple-500{--tw-text-opacity:1;color:rgb(168 85 247 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-rose-500{--tw-text-opacity:1;color:rgb(244 63 94 / var(--tw-text-opacity, 1))}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-electric-500\/25{--tw-shadow-color:rgb(14 165 233 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-electric-500:hover{--tw-border-opacity:1;border-color:rgb(14 165 233 / var(--tw-border-opacity, 1))}.hover\:bg-electric-600:hover{--tw-bg-opacity:1;background-color:rgb(2 132 199 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-600:hover{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-300:hover{--tw-bg-opacity:1;background-color:rgb(203 213 225 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-500\/25:hover{background-color:rgb(245 158 11 / 0.25)}.hover\:bg-navy-800:hover{--tw-bg-opacity:1;background-color:rgb(17 38 66 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-500:hover{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.hover\:bg-navy-700:hover{--tw-bg-opacity:1;background-color:rgb(26 54 93 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-500\/25:hover{background-color:rgb(244 63 94 / 0.25)}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:from-electric-600:hover{--tw-gradient-from:#0284C7 var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 132 199 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:from-emerald-400:hover{--tw-gradient-from:#34D399 var(--tw-gradient-from-position);--tw-gradient-to:rgb(52 211 153 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-electric-400:hover{--tw-gradient-to:#38BDF8 var(--tw-gradient-to-position)}.hover\:to-emerald-600:hover{--tw-gradient-to:#059669 var(--tw-gradient-to-position)}.hover\:text-slate-800:hover{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-electric-500:hover{--tw-text-opacity:1;color:rgb(14 165 233 / var(--tw-text-opacity, 1))}.hover\:text-emerald-500:hover{--tw-text-opacity:1;color:rgb(16 185 129 / var(--tw-text-opacity, 1))}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-0:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(0px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-electric-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(14 165 233 / var(--tw-ring-opacity, 1))}.focus\:ring-emerald-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(16 185 129 / var(--tw-ring-opacity, 1))}.active\:scale-95:active{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.dark\:block:is(.dark *){display:block}.dark\:hidden:is(.dark *){display:none}.dark\:border-navy-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(26 54 93 / var(--tw-border-opacity, 1))}.dark\:border-navy-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(17 38 66 / var(--tw-border-opacity, 1))}.dark\:bg-navy-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(6 15 29 / var(--tw-bg-opacity, 1))}.dark\:bg-navy-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(17 38 66 / var(--tw-bg-opacity, 1))}.dark\:bg-navy-900\/80:is(.dark *){background-color:rgb(11 25 44 / 0.8)}.dark\:bg-navy-900\/90:is(.dark *){background-color:rgb(11 25 44 / 0.9)}.dark\:bg-emerald-600:is(.dark *){--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.dark\:bg-navy-900:is(.dark *){--tw-bg-opacity:1;background-color:rgb(11 25 44 / var(--tw-bg-opacity, 1))}.dark\:bg-navy-900\/85:is(.dark *){background-color:rgb(11 25 44 / 0.85)}.dark\:bg-navy-900\/95:is(.dark *){background-color:rgb(11 25 44 / 0.95)}.dark\:from-white:is(.dark *){--tw-gradient-from:#fff var(--tw-gradient-from-position);--tw-gradient-to:rgb(255 255 255 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.dark\:via-electric-400:is(.dark *){--tw-gradient-to:rgb(56 189 248 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #38BDF8 var(--tw-gradient-via-position), var(--tw-gradient-to)}.dark\:to-emerald-400:is(.dark *){--tw-gradient-to:#34D399 var(--tw-gradient-to-position)}.dark\:text-slate-100:is(.dark *){--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.dark\:text-amber-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 191 36 / var(--tw-text-opacity, 1))}.dark\:text-electric-400:is(.dark *){--tw-text-opacity:1;color:rgb(56 189 248 / var(--tw-text-opacity, 1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.dark\:text-rose-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.dark\:text-slate-200:is(.dark *){--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.dark\:hover\:bg-navy-700:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(26 54 93 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-emerald-500:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.dark\:hover\:text-white:hover:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:col-span-1{grid-column:span 1 / span 1}.sm\:inline-flex{display:inline-flex}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.sm\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-8{padding:2rem}.sm\:p-6{padding:1.5rem}.sm\:px-0{padding-left:0px;padding-right:0px}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-2xl{font-size:1.5rem;line-height:2rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}}@media (min-width: 768px){.md\:flex{display:flex}.md\:hidden{display:none}.md\:w-64{width:16rem}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:pb-6{padding-bottom:1.5rem}}@media (min-width: 1024px){.lg\:col-span-6{grid-column:span 6 / span 6}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:w-72{width:18rem}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}}</style></head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 sports-bg-pattern min-h-screen transition-colors duration-200">
+
+  <!-- PWA / Offline Guided Banner -->
+  <div id="pwaBanner" class="fixed top-0 inset-x-0 z-50 bg-gradient-to-r from-navy-900 via-navy-800 to-emerald-900 text-white px-4 py-2.5 text-xs sm:text-sm flex items-center justify-between shadow-lg border-b border-emerald-500/30">
+    <div class="flex items-center gap-2">
+      <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-ping"></span>
+      <span><strong>SAMS 360 Field Mode:</strong> Save for offline testing or install on your home screen.</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <button onclick="SamsApp.downloadOfflineApp()" class="px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white font-semibold transition">Download App (Offline)</button>
+      <button onclick="document.getElementById('pwaBanner').classList.add('hidden')" class="px-2 py-1 text-slate-300 hover:text-white">×</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastContainer" class="fixed top-4 right-4 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ==================== VIEW 1: LANDING / AUTH / EXHIBITION GATE ==================== -->
+  <section id="authGateView" class="min-h-screen flex flex-col justify-between p-4 sm:p-8">
+    <!-- Top Bar -->
+    <header class="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-electric-500 to-emerald-500 flex items-center justify-center shadow-lg shadow-electric-500/25">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-extrabold tracking-tight bg-gradient-to-r from-navy-900 via-electric-600 to-emerald-600 dark:from-white dark:via-electric-400 dark:to-emerald-400 bg-clip-text text-transparent">SAMS 360</h1>
+          <p class="text-[11px] font-medium text-slate-500 dark:text-slate-400 tracking-wide uppercase">Discover. Train. Compete. Achieve.</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
+          <span class="w-2 h-2 rounded-full bg-amber-500"></span> Demo Mode (localStorage)
+        </span>
+        <button onclick="SamsApp.openModal('fypInfoModal')" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/80 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700 transition">FYP &amp; Cloud Info</button>
+        <button onclick="SamsApp.toggleTheme()" class="p-2 rounded-xl bg-slate-200/80 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700 transition" title="Toggle Dark/Light Mode">
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z"></path></svg>
+          <svg class="w-4 h-4 block dark:hidden text-navy-900" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Hero + Auth Card -->
+    <main class="max-w-7xl w-full mx-auto my-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+      <!-- Left Hero -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs font-bold tracking-wide uppercase">
+          UPSI Smart Student-Athlete Platform
+        </div>
+        <h2 class="text-4xl sm:text-5xl font-black leading-tight tracking-tight">
+          Discover Your <span class="bg-gradient-to-r from-electric-500 to-emerald-500 bg-clip-text text-transparent">Sporting Potential</span> in 60 Seconds!
+        </h2>
+        <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+          An integrated sports talent discovery, SmartFit computer-vision assessment, adaptive sport recommendation, and academic-athletic management ecosystem built for Malaysian university athletes.
+        </p>
+
+        <!-- Exhibition CTA Banner -->
+        <div class="p-5 rounded-2xl bg-gradient-to-r from-navy-900 via-navy-800 to-emerald-900 text-white border border-electric-500/30 shadow-xl animate-glow">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-emerald-400">FYP Exhibition Station</p>
+              <h3 class="text-lg font-extrabold mt-0.5">WHICH SPORT MATCHES YOU?</h3>
+              <p class="text-xs text-slate-300 mt-1">Try our 60-second interactive challenge—no matric number needed!</p>
+            </div>
+            <button onclick="SamsApp.enterExhibitionMode()" class="shrink-0 px-5 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-electric-500 hover:from-emerald-400 hover:to-electric-400 text-white font-bold text-sm shadow-lg transition transform hover:-translate-y-0.5">
+              Launch Exhibition Mode →
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 pt-2">
+          <div class="p-3 rounded-xl bg-white/80 dark:bg-navy-900/80 border border-slate-200 dark:border-navy-700">
+            <p class="text-xl font-black text-electric-500">8</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">University Sports</p>
+          </div>
+          <div class="p-3 rounded-xl bg-white/80 dark:bg-navy-900/80 border border-slate-200 dark:border-navy-700">
+            <p class="text-xl font-black text-emerald-500">AI + Manual</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">SmartFit Lab</p>
+          </div>
+          <div class="p-3 rounded-xl bg-white/80 dark:bg-navy-900/80 border border-slate-200 dark:border-navy-700">
+            <p class="text-xl font-black text-amber-500">SDG 3 &amp; 4</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Health &amp; Education</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Auth Panel -->
+      <div class="lg:col-span-6">
+        <div class="bg-white/95 dark:bg-navy-900/90 glass-card rounded-3xl border border-slate-200 dark:border-navy-700 shadow-2xl p-6 sm:p-8">
+          <!-- Auth Tabs -->
+          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-navy-950 mb-6">
+            <button id="tabStudentLogin" onclick="SamsApp.switchAuthTab('studentLogin')" class="py-2 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-navy-800 text-electric-600 dark:text-electric-400 shadow-sm transition">Student Login</button>
+            <button id="tabStudentReg" onclick="SamsApp.switchAuthTab('studentReg')" class="py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition">Register</button>
+            <button id="tabAdminLogin" onclick="SamsApp.switchAuthTab('adminLogin')" class="py-2 rounded-lg text-xs sm:text-sm font-bold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white transition">Admin Portal</button>
+          </div>
+
+          <!-- Student Login Form -->
+          <form id="formStudentLogin" onsubmit="SamsApp.handleStudentLogin(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Matric Number or Email</label>
+              <input type="text" id="loginIdentifier" required="" placeholder="e.g. D20221012345" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 focus:ring-2 focus:ring-electric-500 outline-none text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Password</label>
+              <input type="password" id="loginPassword" required="" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 focus:ring-2 focus:ring-electric-500 outline-none text-sm">
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-electric-500 to-emerald-500 hover:from-electric-600 hover:to-emerald-600 text-white font-bold text-sm shadow-lg transition">Sign In to Student Portal</button>
+
+            <div class="p-3.5 rounded-xl bg-electric-500/10 border border-electric-500/20 text-xs space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-electric-600 dark:text-electric-400">Quick Demo Student Account</span>
+                <button type="button" onclick="SamsApp.fillDemoStudent()" class="px-2.5 py-1 rounded-lg bg-electric-500 text-white font-semibold hover:bg-electric-600 transition">Auto-Fill &amp; Enter</button>
+              </div>
+              <p class="text-slate-600 dark:text-slate-300">Matric: <code>D20221012345</code> | Pass: <code>athlete123</code> (Fictional Demo Record)</p>
+            </div>
+          </form>
+
+          <!-- Student Registration Form -->
+          <form id="formStudentReg" onsubmit="SamsApp.handleStudentRegister(event)" class="hidden space-y-3 max-h-[420px] overflow-y-auto pr-1 scrollbar-thin">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Full Name *</label>
+                <input type="text" id="regName" required="" placeholder="Ahmad Farhan bin Ali" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Matric Number *</label>
+                <input type="text" id="regMatric" required="" placeholder="D20231099881" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">University Email *</label>
+                <input type="email" id="regEmail" required="" placeholder="farhan@siswa.upsi.edu.my" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Password *</label>
+                <input type="password" id="regPassword" required="" minlength="6" placeholder="Min 6 chars" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-sm outline-none focus:ring-2 focus:ring-emerald-500">
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Faculty *</label>
+                <select id="regFaculty" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-sm outline-none">
+                  <option value="FSKIK">FSKIK (Computing &amp; Creative)</option>
+                  <option value="FSSKJ">FSSKJ (Sports Science)</option>
+                  <option value="FSMT">FSMT (Science &amp; Math)</option>
+                  <option value="FPE">FPE (Management &amp; Econ)</option>
+                  <option value="FBK">FBK (Languages &amp; Comm)</option>
+                  <option value="FPM">FPM (Human Development)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Programme</label>
+                <input type="text" id="regProgramme" required="" placeholder="AT20 IT Education" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-sm outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Semester</label>
+                <input type="number" id="regSemester" min="1" max="10" value="4" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-sm outline-none">
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Height (cm)</label>
+                <input type="number" id="regHeight" oninput="SamsApp.previewRegBMI()" value="170" min="120" max="230" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-sm outline-none">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Weight (kg)</label>
+                <input type="number" id="regWeight" oninput="SamsApp.previewRegBMI()" value="64" min="30" max="180" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-sm outline-none">
+              </div>
+              <div class="col-span-2 sm:col-span-1 flex flex-col justify-end">
+                <div id="regBmiBadge" class="px-3 py-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-xs font-bold text-center">BMI: 22.1 (Normal)</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Sports Experience</label>
+                <select id="regExperience" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-sm outline-none">
+                  <option value="Beginner">Beginner (Recreational)</option>
+                  <option value="Intermediate">Intermediate (Faculty/Club)</option>
+                  <option value="Competitive">Competitive (SUKMA/MASUM/State)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Preferred Sport</label>
+                <select id="regPreferredSport" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-sm outline-none">
+                  <option>Badminton</option><option>Basketball</option><option>Football</option><option>Futsal</option>
+                  <option>Volleyball</option><option>Athletics</option><option>Table Tennis</option><option>Netball</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1">Sports Interests (Select all that apply)</label>
+              <div class="flex flex-wrap gap-1.5" id="regInterestsContainer">
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="regInt" value="Badminton" class="rounded text-emerald-500 focus:ring-0">
+          <span>Badminton</span>
+        </label>
+      
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="regInt" value="Basketball" class="rounded text-emerald-500 focus:ring-0">
+          <span>Basketball</span>
+        </label>
+      
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="regInt" value="Football" class="rounded text-emerald-500 focus:ring-0">
+          <span>Football</span>
+        </label>
+      
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="regInt" value="Futsal" class="rounded text-emerald-500 focus:ring-0">
+          <span>Futsal</span>
+        </label>
+      
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="regInt" value="Volleyball" class="rounded text-emerald-500 focus:ring-0">
+          <span>Volleyball</span>
+        </label>
+      
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="regInt" value="Athletics" class="rounded text-emerald-500 focus:ring-0">
+          <span>Athletics</span>
+        </label>
+      
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="regInt" value="Table Tennis" class="rounded text-emerald-500 focus:ring-0">
+          <span>Table Tennis</span>
+        </label>
+      
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="regInt" value="Netball" class="rounded text-emerald-500 focus:ring-0">
+          <span>Netball</span>
+        </label>
+      </div>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-electric-500 text-white font-bold text-sm shadow-lg transition">Create Athlete Account</button>
+          </form>
+
+          <!-- Admin Login Form (Secured Gate) -->
+          <form id="formAdminLogin" onsubmit="SamsApp.handleAdminLogin(event)" class="hidden space-y-4">
+            <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs text-rose-600 dark:text-rose-400 font-medium">
+              Restricted Access: Authorized Sports Centre Administrators &amp; Coaches only. Students cannot switch to Admin without credentials.
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Admin ID / Email</label>
+              <input type="text" id="adminLoginId" required="" placeholder="coach@upsi.edu.my" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 focus:ring-2 focus:ring-emerald-500 outline-none text-sm">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1.5">Admin Passcode</label>
+              <input type="password" id="adminLoginPass" required="" placeholder="Enter admin passcode" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 focus:ring-2 focus:ring-emerald-500 outline-none text-sm">
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-navy-900 dark:bg-emerald-600 hover:bg-navy-800 dark:hover:bg-emerald-500 text-white font-bold text-sm shadow-lg transition">Authenticate as Administrator</button>
+            <div class="p-3 rounded-xl bg-slate-100 dark:bg-navy-950 text-xs text-slate-600 dark:text-slate-400">
+              <p class="font-bold text-slate-700 dark:text-slate-200 mb-1">Demo Admin Credentials (for FYP Evaluation):</p>
+              <p>ID: <code>coach@upsi.edu.my</code> | Passcode: <code>UPSI-ADMIN-2025</code></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer class="max-w-7xl w-full mx-auto flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400 pt-4 border-t border-slate-200 dark:border-navy-800">
+      <p>SAMS 360 © 2025 UPSI Final Year Project Prototype • Single-File Architecture</p>
+      <div class="flex items-center gap-4">
+        <button onclick="SamsApp.downloadOfflineApp()" class="hover:text-electric-500 font-medium">Download Offline HTML</button>
+        <button onclick="SamsApp.openModal('firebaseModal')" class="hover:text-emerald-500 font-medium">Firebase Cloud Setup</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ==================== VIEW 2: SPECIAL FYP EXHIBITION MODE ==================== -->
+  <section id="exhibitionView" class="hidden min-h-screen flex flex-col p-4 sm:p-8 max-w-5xl mx-auto">
+    <header class="flex items-center justify-between gap-4 mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-electric-500 flex items-center justify-center text-white font-black shadow-lg">60s</div>
+        <div>
+          <h2 class="font-extrabold text-lg">SAMS 360 Exhibition Station</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Discover Your Sporting Potential in 60 Seconds!</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="SamsApp.toggleExhibitionStats()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-electric-500/15 text-electric-600 dark:text-electric-400 border border-electric-500/30">Live Station Stats</button>
+        <button onclick="SamsApp.exitExhibitionMode()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-200 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700">Exit to Main</button>
+      </div>
+    </header>
+
+    <!-- Exhibition Anonymous Stats Drawer -->
+    <div id="exhibitionStatsPanel" class="hidden mb-6 p-5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 shadow-lg animate-pop">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-bold text-sm uppercase tracking-wider text-emerald-500">Anonymous Exhibition Analytics</h3>
+        <button onclick="SamsApp.toggleExhibitionStats()" class="text-xs text-slate-400 hover:text-white">Close</button>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-950">
+          <p class="text-xs text-slate-500">Total Visitors</p>
+          <p id="exStatVisitors" class="text-2xl font-black text-electric-500">0</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-950">
+          <p class="text-xs text-slate-500">Completed</p>
+          <p id="exStatCompleted" class="text-2xl font-black text-emerald-500">0</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-950">
+          <p class="text-xs text-slate-500">Top Sport</p>
+          <p id="exStatTopSport" class="text-lg font-black text-amber-500">-</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-950">
+          <p class="text-xs text-slate-500">Avg Rating</p>
+          <p id="exStatRating" class="text-2xl font-black text-purple-500">-</p>
+        </div>
+      </div>
+      <div class="h-48"><canvas id="exhibitionChart"></canvas></div>
+    </div>
+
+    <!-- Step Progress -->
+    <div class="flex items-center gap-2 mb-6">
+      <div id="exStepBar1" class="h-2 flex-1 rounded-full bg-emerald-500 transition-all"></div>
+      <div id="exStepBar2" class="h-2 flex-1 rounded-full bg-slate-200 dark:bg-navy-800 transition-all"></div>
+      <div id="exStepBar3" class="h-2 flex-1 rounded-full bg-slate-200 dark:bg-navy-800 transition-all"></div>
+    </div>
+
+    <!-- Exhibition Step 1: Nickname & Interests -->
+    <div id="exStep1" class="bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-navy-700 p-6 sm:p-8 shadow-xl space-y-6 animate-pop">
+      <div class="text-center max-w-xl mx-auto space-y-2">
+        <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/15 text-emerald-500">STEP 1 OF 3</span>
+        <h3 class="text-2xl sm:text-3xl font-black">WHICH SPORT MATCHES YOU?</h3>
+        <p class="text-sm text-slate-500 dark:text-slate-400">Enter any nickname (no matric number required) and pick sports you enjoy watching or playing.</p>
+      </div>
+      <div class="max-w-md mx-auto space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-1.5">Your Nickname *</label>
+          <input type="text" id="exNickname" placeholder="e.g. Lightning Amir" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-sm font-semibold outline-none focus:ring-2 focus:ring-emerald-500">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-500 mb-2">Pick Your Interests (Optional)</label>
+          <div id="exInterestsContainer" class="flex flex-wrap gap-2">
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="exInt" value="Badminton" class="rounded text-emerald-500 focus:ring-0">
+          <span>Badminton</span>
+        </label>
+      
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="exInt" value="Basketball" class="rounded text-emerald-500 focus:ring-0">
+          <span>Basketball</span>
+        </label>
+      
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="exInt" value="Football" class="rounded text-emerald-500 focus:ring-0">
+          <span>Football</span>
+        </label>
+      
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="exInt" value="Futsal" class="rounded text-emerald-500 focus:ring-0">
+          <span>Futsal</span>
+        </label>
+      
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="exInt" value="Volleyball" class="rounded text-emerald-500 focus:ring-0">
+          <span>Volleyball</span>
+        </label>
+      
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="exInt" value="Athletics" class="rounded text-emerald-500 focus:ring-0">
+          <span>Athletics</span>
+        </label>
+      
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="exInt" value="Table Tennis" class="rounded text-emerald-500 focus:ring-0">
+          <span>Table Tennis</span>
+        </label>
+      
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="exInt" value="Netball" class="rounded text-emerald-500 focus:ring-0">
+          <span>Netball</span>
+        </label>
+      </div>
+        </div>
+        <button onclick="SamsApp.exGoToStep2()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-electric-500 text-white font-bold text-sm shadow-lg">Next: 20-Second Challenge →</button>
+      </div>
+    </div>
+
+    <!-- Exhibition Step 2: 20s Squat Challenge or Skip -->
+    <div id="exStep2" class="hidden bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-navy-700 p-6 sm:p-8 shadow-xl space-y-6 animate-pop">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-electric-500/15 text-electric-500">STEP 2 OF 3</span>
+          <h3 class="text-xl sm:text-2xl font-black mt-1">20-Second Squat Challenge</h3>
+        </div>
+        <button onclick="SamsApp.exSkipPhysical()" class="px-4 py-2 rounded-xl text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 hover:bg-amber-500/25">Skip Physical Activity (Accessible Mode)</button>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-navy-950 text-xs text-slate-600 dark:text-slate-300 flex items-start gap-2.5">
+        <span class="text-emerald-500 font-bold">SAFETY:</span>
+        <span>Keep feet shoulder-width apart, back straight, and stop immediately if you feel any knee or back discomfort. Use Manual Tap Mode if you prefer not to use the camera.</span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+        <div class="relative rounded-2xl overflow-hidden bg-navy-950 aspect-video flex items-center justify-center border border-navy-700">
+          <video id="exVideo" class="hidden w-full h-full object-cover" playsinline="" muted=""></video>
+          <canvas id="exCanvas" class="hidden absolute inset-0 w-full h-full object-cover"></canvas>
+          <div id="exCamPlaceholder" class="text-center p-6 space-y-3">
+            <p class="text-sm font-bold text-slate-300">Ready for 20s Challenge</p>
+            <div class="flex flex-wrap justify-center gap-2">
+              <button onclick="SamsApp.startExCamera()" class="px-4 py-2 rounded-xl bg-electric-500 text-white text-xs font-bold">Enable Camera AI</button>
+              <button onclick="SamsApp.enableExManual()" class="px-4 py-2 rounded-xl bg-emerald-500 text-white text-xs font-bold">Use Manual Tap Mode</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-4 text-center">
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-800">
+              <p class="text-xs text-slate-500 uppercase font-bold">Time Left</p>
+              <p id="exTimerDisplay" class="text-4xl font-black text-electric-500">20s</p>
+            </div>
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-800">
+              <p class="text-xs text-slate-500 uppercase font-bold">Squat Reps</p>
+              <p id="exRepDisplay" class="text-4xl font-black text-emerald-500">0</p>
+            </div>
+          </div>
+          <button id="exManualTapBtn" onclick="SamsApp.exManualTap()" class="hidden w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-electric-500 text-white font-black text-lg shadow-lg active:scale-95 transition">TAP +1 REP</button>
+          <div class="flex gap-2">
+            <button onclick="SamsApp.startExTimer()" class="flex-1 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm">Start 20s Timer</button>
+            <button onclick="SamsApp.finishExStep2()" class="flex-1 py-3 rounded-xl bg-navy-800 hover:bg-navy-700 text-white font-bold text-sm">Finish &amp; Reveal →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Exhibition Step 3: Reveal & Discovery Card -->
+    <div id="exStep3" class="hidden space-y-6 animate-pop">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Discovery Card -->
+        <div class="lg:col-span-5 space-y-3">
+          <div id="exDiscoveryCard" class="p-6 rounded-3xl bg-gradient-to-br from-navy-900 via-navy-800 to-emerald-900 text-white border border-electric-400/40 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold tracking-widest uppercase text-emerald-400">SAMS 360 DISCOVERY CARD</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-electric-500/20 text-electric-300 border border-electric-400/30">FYP STATION</span>
+            </div>
+            <div>
+              <p class="text-xs text-slate-300">Athlete Explorer</p>
+              <h3 id="exCardName" class="text-2xl font-black">Visitor</h3>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/10 border border-white/15">
+              <p class="text-[11px] uppercase tracking-wider text-emerald-300 font-bold">#1 Best Sport Match</p>
+              <p id="exCardTopSport" class="text-2xl font-black text-white mt-0.5">Badminton</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3 text-center">
+              <div class="p-3 rounded-xl bg-white/5">
+                <p class="text-[11px] text-slate-300">20s Squats</p>
+                <p id="exCardReps" class="text-xl font-black text-emerald-400">0</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white/5">
+                <p class="text-[11px] text-slate-300">Badge Earned</p>
+                <p id="exCardBadge" class="text-xs font-bold text-amber-300 mt-1">Potential Explorer</p>
+              </div>
+            </div>
+            <p class="text-[10px] text-slate-400 text-center pt-2 border-t border-white/10">UPSI Smart Student-Athlete Management System</p>
+          </div>
+          <button onclick="SamsApp.downloadCardImage('exDiscoveryCard', 'SAMS360-Discovery-Card.png')" class="w-full py-3 rounded-xl bg-electric-500 hover:bg-electric-600 text-white font-bold text-sm shadow-lg">Download Discovery Card (PNG)</button>
+        </div>
+
+        <!-- Top 3 Recommendations & Feedback -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-navy-700 p-6 shadow-lg">
+            <h3 class="font-extrabold text-lg mb-3">Your Top 3 Preliminary Sport Matches</h3>
+            <div id="exRecommendationsList" class="space-y-3"></div>
+          </div>
+
+          <div class="bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-navy-700 p-6 shadow-lg space-y-3">
+            <h4 class="font-bold text-sm">Quick Visitor Feedback (Optional)</h4>
+            <div class="flex items-center gap-2" id="exRatingStars">
+              <button onclick="SamsApp.submitExFeedback(1)" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 hover:bg-amber-500 hover:text-white text-xs font-bold">1 ★</button>
+              <button onclick="SamsApp.submitExFeedback(2)" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 hover:bg-amber-500 hover:text-white text-xs font-bold">2 ★</button>
+              <button onclick="SamsApp.submitExFeedback(3)" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 hover:bg-amber-500 hover:text-white text-xs font-bold">3 ★</button>
+              <button onclick="SamsApp.submitExFeedback(4)" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 hover:bg-amber-500 hover:text-white text-xs font-bold">4 ★</button>
+              <button onclick="SamsApp.submitExFeedback(5)" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 hover:bg-amber-500 hover:text-white text-xs font-bold">5 ★</button>
+            </div>
+            <div class="flex gap-2 pt-2">
+              <button onclick="SamsApp.resetExhibition()" class="px-4 py-2.5 rounded-xl bg-emerald-500 text-white text-xs font-bold">Next Visitor</button>
+              <button onclick="SamsApp.exitExhibitionMode()" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-navy-800 text-xs font-bold">Back to Main Portal</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 3: MAIN APPLICATION SHELL (STUDENT OR ADMIN) ==================== -->
+  <div id="mainAppShell" class="hidden min-h-screen flex flex-col md:flex-row">
+    <!-- Desktop Sidebar -->
+    <aside class="hidden md:flex md:w-64 lg:w-72 flex-col justify-between bg-white dark:bg-navy-900 border-r border-slate-200 dark:border-navy-800 p-4 sticky top-0 h-screen">
+      <div class="space-y-6 overflow-y-auto scrollbar-thin">
+        <div class="flex items-center gap-3 px-2">
+          <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-electric-500 to-emerald-500 flex items-center justify-center text-white font-black shadow">S3</div>
+          <div>
+            <h1 class="font-black text-base leading-none">SAMS 360</h1>
+            <p id="sidebarRoleLabel" class="text-[11px] font-semibold text-emerald-500 mt-0.5">Student Portal</p>
+          </div>
+        </div>
+        <nav id="desktopNavList" class="space-y-1"></nav>
+      </div>
+
+      <div class="pt-4 border-t border-slate-200 dark:border-navy-800 space-y-2">
+        <div class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-950 text-xs">
+          <p id="sidebarUserName" class="font-bold truncate">Athlete</p>
+          <p id="sidebarUserSub" class="text-[11px] text-slate-500 truncate">Demo Mode</p>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="SamsApp.toggleTheme()" class="flex-1 py-2 rounded-xl bg-slate-100 dark:bg-navy-800 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-navy-700">Theme</button>
+          <button onclick="SamsApp.logout()" class="flex-1 py-2 rounded-xl bg-rose-500/15 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-500/25">Logout</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="flex-1 flex flex-col min-w-0 pb-20 md:pb-6">
+      <!-- Top Mobile/Tablet Header -->
+      <header class="sticky top-0 z-30 bg-white/85 dark:bg-navy-900/85 glass-card border-b border-slate-200 dark:border-navy-800 px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+        <div>
+          <h2 id="pageTitle" class="font-extrabold text-base sm:text-lg">Performance Dashboard</h2>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400">Demo Mode (localStorage) • UPSI SAMS 360</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="SamsApp.openModal('fypInfoModal')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-800">Info</button>
+          <button onclick="SamsApp.toggleTheme()" class="md:hidden p-2 rounded-lg bg-slate-100 dark:bg-navy-800 text-xs font-bold">☀/☾</button>
+          <button onclick="SamsApp.logout()" class="md:hidden px-2.5 py-1.5 rounded-lg bg-rose-500/15 text-rose-500 text-xs font-bold">Exit</button>
+        </div>
+      </header>
+
+      <!-- Dynamic Tab Content -->
+      <main id="appContentArea" class="p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+        <!-- Rendered dynamically by SamsApp -->
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav id="mobileBottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-navy-900/95 glass-card border-t border-slate-200 dark:border-navy-800 flex items-center justify-around py-2 px-1"></nav>
+  </div>
+
+  <!-- ==================== HARDWARE PERMISSION PRE-FLIGHT MODAL ==================== -->
+  <div id="sensorPreflightModal" class="hidden fixed inset-0 z-50 bg-navy-950/80 glass-card flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-navy-700 max-w-md w-full p-6 space-y-4 shadow-2xl animate-pop">
+      <div class="w-12 h-12 rounded-2xl bg-electric-500/15 text-electric-500 flex items-center justify-center mx-auto">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+      </div>
+      <div class="text-center space-y-1.5">
+        <h3 class="text-lg font-extrabold">SmartFit Camera Permission</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">MediaPipe Pose runs locally in your browser to count squats without uploading video. Optimized for low-spec laptops &amp; Android phones.</p>
+      </div>
+      <div class="space-y-2.5 pt-2">
+        <button onclick="SamsApp.grantSmartFitCamera()" class="w-full py-3 rounded-xl bg-gradient-to-r from-electric-500 to-emerald-500 text-white font-bold text-sm shadow-lg">Grant Sensor Access (Camera)</button>
+        <button onclick="SamsApp.useManualSimulationMode()" class="w-full py-3 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 dark:hover:bg-navy-700 font-bold text-sm">Desktop / Manual Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FYP ACADEMIC & CLOUD INFO MODAL ==================== -->
+  <div id="fypInfoModal" class="hidden fixed inset-0 z-50 bg-navy-950/80 glass-card flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-navy-700 max-w-2xl w-full p-6 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto scrollbar-thin">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-navy-800 pb-3">
+        <h3 class="font-extrabold text-lg">FYP Academic Context &amp; Offline/Online Architecture</h3>
+        <button onclick="SamsApp.closeModal('fypInfoModal')" class="text-slate-400 hover:text-white text-xl font-bold">×</button>
+      </div>
+      <div class="space-y-4 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+        <div>
+          <h4 class="font-bold text-emerald-500 uppercase text-xs mb-1">Offline vs. Internet-Required Features</h4>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Works Offline (localStorage):</strong> Demo student/admin accounts, BMI calculator, manual fitness counters &amp; timers, rule-based sport recommendations, digital athlete card, academic excuse portal, exhibition mode, and CSV export. Note: <code>localStorage</code> is for standalone demonstration only and does not provide cross-device sync or production security.</li>
+            <li><strong>Requires Internet Connection:</strong> Tailwind CSS &amp; Chart.js CDNs (on first load), MediaPipe Pose model weights, and optional Firebase Authentication / Firestore cloud sync.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-bold text-electric-500 uppercase text-xs mb-1">FYP Research Objectives &amp; SDG Alignment</h4>
+          <p class="mb-1">Supports <strong>SDG 3 (Good Health &amp; Well-Being)</strong> and <strong>SDG 4 (Quality Education)</strong> by balancing athletic participation with academic commitments.</p>
+          <ol class="list-decimal pl-5 space-y-1">
+            <li>To design and develop a unified Student-Athlete Management System (SAMS 360) integrating fitness tracking, event management, and academic excuse workflows.</li>
+            <li>To implement a computer-vision squat counter (with low-pass angle filtering) and a transparent rule-based sport recommendation module.</li>
+            <li>To evaluate system usability and reliability via Functional Testing, System Usability Scale (SUS), and Exercise-Count Accuracy Testing.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FIREBASE OPTIONAL CONFIG MODAL ==================== -->
+  <div id="firebaseModal" class="hidden fixed inset-0 z-50 bg-navy-950/80 glass-card flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-navy-900 rounded-3xl border border-slate-200 dark:border-navy-700 max-w-md w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="font-extrabold text-base">Optional Firebase Cloud Sync</h3>
+        <button onclick="SamsApp.closeModal('firebaseModal')" class="text-slate-400 hover:text-white text-xl">×</button>
+      </div>
+      <p class="text-xs text-slate-500 dark:text-slate-400">By default, SAMS 360 runs in standalone <strong>localStorage Demo Mode</strong>. To connect your own Firebase project for multi-device sync, paste your Firebase Web Config JSON below.</p>
+      <textarea id="firebaseConfigInput" rows="5" placeholder="{&quot;apiKey&quot;:&quot;...&quot;,&quot;authDomain&quot;:&quot;...&quot;,&quot;projectId&quot;:&quot;...&quot;}" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-xs font-mono outline-none"></textarea>
+      <div class="flex gap-2">
+        <button onclick="SamsApp.saveFirebaseConfig()" class="flex-1 py-2.5 rounded-xl bg-emerald-500 text-white text-xs font-bold">Save Config</button>
+        <button onclick="SamsApp.closeModal('firebaseModal')" class="px-4 py-2.5 rounded-xl bg-slate-200 dark:bg-navy-800 text-xs font-bold">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+  /**
+   * SAMS 360 - Smart Student-Athlete Management System
+   * Custom Bespoke Architecture (Single-File Prototype)
+   */
+  const SamsApp = (() => {
+    const STORAGE_KEYS = {
+      DEMO_STUDENTS: 'sams360_demo_students_v1',
+      DEMO_EVENTS: 'sams360_demo_events_v1',
+      DEMO_EXCUSES: 'sams360_demo_excuses_v1',
+      DEMO_ANNOUNCEMENTS: 'sams360_demo_announcements_v1',
+      EXHIBITION_DATA: 'sams360_exhibition_records_v1',
+      SESSION: 'sams360_active_session_v1',
+      THEME: 'sams360_theme_v1',
+      FIREBASE_CFG: 'sams360_firebase_cfg_v1'
+    };
+
+    const SPORTS_CATALOG = [
+      { name: 'Badminton', traits: ['agility', 'speed', 'endurance'], desc: 'Fast footwork, explosive lunges, and upper-body wrist/arm speed.' },
+      { name: 'Basketball', traits: ['legPower', 'endurance', 'upperBody'], desc: 'Vertical jump power, court stamina, and upper-body shooting strength.' },
+      { name: 'Football', traits: ['legPower', 'endurance', 'core'], desc: 'Sustained aerobic endurance, lower-body power, and core stability.' },
+      { name: 'Futsal', traits: ['agility', 'legPower', 'speed'], desc: 'Rapid directional changes, anaerobic bursts, and lower-body control.' },
+      { name: 'Volleyball', traits: ['legPower', 'upperBody', 'core'], desc: 'Explosive squat-jump power, shoulder strength, and core balance.' },
+      { name: 'Athletics', traits: ['legPower', 'endurance', 'speed'], desc: 'Pure lower-body drive, cardiovascular capacity, and pacing discipline.' },
+      { name: 'Table Tennis', traits: ['agility', 'core', 'speed'], desc: 'Quick reflexes, low-stance stability, and rapid repetition endurance.' },
+      { name: 'Netball', traits: ['agility', 'upperBody', 'core'], desc: 'Controlled landings, passing power, and court-wide endurance.' }
+    ];
+
+    let state = {
+      session: null, // { role: 'student' | 'admin', userId: string }
+      activeTab: 'dashboard',
+      charts: {},
+      smartFit: {
+        exercise: 'squat',
+        mode: 'manual', // 'camera' | 'manual'
+        running: false,
+        reps: 0,
+        seconds: 0,
+        timerLimit: 30,
+        intervalId: null,
+        cameraStream: null,
+        poseInstance: null,
+        squatStage: 'up',
+        filteredKneeAngle: 175
+      },
+      exhibition: {
+        nickname: '',
+        interests: [],
+        reps: 0,
+        skipped: false,
+        timerSec: 20,
+        intervalId: null,
+        stream: null,
+        squatStage: 'up',
+        filteredAngle: 175
+      }
+    };
+
+    // ==================== INITIALIZATION & DEMO SEEDING ====================
+    function init() {
+      initTheme();
+      seedDemoData();
+      renderInterestCheckboxes('regInterestsContainer', 'regInt');
+      renderInterestCheckboxes('exInterestsContainer', 'exInt');
+      previewRegBMI();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('mode') === 'exhibition') {
+        enterExhibitionMode();
+        return;
+      }
+
+      const savedSession = JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION) || 'null');
+      if (savedSession) {
+        state.session = savedSession;
+        launchMainShell();
+      }
+
+      // Show PWA offline banner on mobile or after slight delay
+      setTimeout(() => {
+        const banner = document.getElementById('pwaBanner');
+        if (banner) banner.classList.remove('hidden');
+      }, 1500);
+    }
+
+    function seedDemoData() {
+      if (!localStorage.getItem(STORAGE_KEYS.DEMO_STUDENTS)) {
+        const demoStudents = [
+          {
+            id: 'stu_demo_1',
+            isDemo: true,
+            fullName: 'Nurul Aina binti Zulkifli',
+            matric: 'D20221012345',
+            email: 'aina@siswa.upsi.edu.my',
+            password: 'athlete123',
+            faculty: 'FSKIK',
+            programme: 'AT20 IT Education',
+            semester: 5,
+            height: 163,
+            weight: 55,
+            interests: ['Badminton', 'Netball', 'Athletics'],
+            experience: 'Intermediate',
+            preferredSport: 'Badminton',
+            approvalStatus: 'Approved',
+            assignedSport: 'Badminton',
+            badges: ['First Assessment', 'Squat Starter', 'Core Warrior'],
+            leaderboardOptIn: true,
+            assessments: [
+              { date: '2025-02-10', exercise: 'Squat', reps: 24, duration: 30, score: 74, mode: 'Manual' },
+              { date: '2025-02-24', exercise: 'Push-up', reps: 18, duration: 30, score: 78, mode: 'Manual' },
+              { date: '2025-03-08', exercise: 'Plank', reps: 1, duration: 55, score: 82, mode: 'Timer' },
+              { date: '2025-03-20', exercise: 'Squat', reps: 30, duration: 30, score: 86, mode: 'Camera AI' }
+            ]
+          },
+          {
+            id: 'stu_demo_2',
+            isDemo: true,
+            fullName: 'Muhammad Danish Hakim',
+            matric: 'D20231044512',
+            email: 'danish@siswa.upsi.edu.my',
+            password: 'athlete123',
+            faculty: 'FSSKJ',
+            programme: 'AT03 Sports Science',
+            semester: 3,
+            height: 176,
+            weight: 69,
+            interests: ['Futsal', 'Football', 'Volleyball'],
+            experience: 'Competitive',
+            preferredSport: 'Futsal',
+            approvalStatus: 'Pending',
+            assignedSport: 'Pending Assignment',
+            badges: ['First Assessment'],
+            leaderboardOptIn: true,
+            assessments: [
+              { date: '2025-03-15', exercise: 'Jumping Jack', reps: 42, duration: 30, score: 84, mode: 'Manual' }
+            ]
+          }
+        ];
+        localStorage.setItem(STORAGE_KEYS.DEMO_STUDENTS, JSON.stringify(demoStudents));
+      }
+
+      if (!localStorage.getItem(STORAGE_KEYS.DEMO_EVENTS)) {
+        const demoEvents = [
+          { id: 'ev_1', title: 'MASUM Inter-Varsity Selection Trials', type: 'Competition', date: '2025-05-18', time: '08:30 AM', venue: 'UPSI Sports Complex (Kampus Sultan Azlan Shah)', sport: 'All Sports', registeredMatric: ['D20221012345'] },
+          { id: 'ev_2', title: 'Badminton Tactical & Footwork Clinic', type: 'Training', date: '2025-04-28', time: '05:00 PM', venue: 'Dewan Serbaguna UPSI', sport: 'Badminton', registeredMatric: [] },
+          { id: 'ev_3', title: 'SUKIPT Talent Scouting Open Day', type: 'Recruitment', date: '2025-05-05', time: '09:00 AM', venue: 'UPSI Main Stadium', sport: 'Athletics', registeredMatric: [] }
+        ];
+        localStorage.setItem(STORAGE_KEYS.DEMO_EVENTS, JSON.stringify(demoEvents));
+      }
+
+      if (!localStorage.getItem(STORAGE_KEYS.DEMO_EXCUSES)) {
+        const demoExcuses = [
+          {
+            id: 'exc_1',
+            studentId: 'stu_demo_1',
+            studentName: 'Nurul Aina binti Zulkifli',
+            matric: 'D20221012345',
+            competition: 'Kejohanan Badminton IPT Zon Utara',
+            dates: '2025-04-12 to 2025-04-14',
+            venue: 'USM Penang',
+            courses: 'MTD3023, MTS3043',
+            reason: 'Representing UPSI Women Singles & Doubles squad.',
+            attachmentRef: 'Surat_Pelepasan_PUSPA_2025.pdf',
+            status: 'Approved',
+            adminFeedback: 'Verified by Sports Centre. Please submit this endorsement to your respective lecturers.'
+          }
+        ];
+        localStorage.setItem(STORAGE_KEYS.DEMO_EXCUSES, JSON.stringify(demoExcuses));
+      }
+
+      if (!localStorage.getItem(STORAGE_KEYS.DEMO_ANNOUNCEMENTS)) {
+        const demoAnn = [
+          { id: 'ann_1', title: 'MASUM 2025 Athlete Registration Open', body: 'All approved athletes must complete at least 2 SmartFit assessments before 10 May 2025.', date: '2025-04-15' },
+          { id: 'ann_2', title: 'FYP Exhibition Live Station', body: 'Try the 60-second Sport Discovery Challenge at FSKIK Innovation Booth.', date: '2025-04-18' }
+        ];
+        localStorage.setItem(STORAGE_KEYS.DEMO_ANNOUNCEMENTS, JSON.stringify(demoAnn));
+      }
+
+      if (!localStorage.getItem(STORAGE_KEYS.EXHIBITION_DATA)) {
+        const seedEx = [
+          { nickname: 'Aiman', topSport: 'Badminton', reps: 19, rating: 5 },
+          { nickname: 'Siti', topSport: 'Netball', reps: 16, rating: 5 },
+          { nickname: 'Hafiz', topSport: 'Futsal', reps: 22, rating: 4 }
+        ];
+        localStorage.setItem(STORAGE_KEYS.EXHIBITION_DATA, JSON.stringify(seedEx));
+      }
+    }
+
+    // ==================== UTILITIES ====================
+    function getStudents() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.DEMO_STUDENTS) || '[]'); }
+    function saveStudents(list) { localStorage.setItem(STORAGE_KEYS.DEMO_STUDENTS, JSON.stringify(list)); }
+    function getEvents() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.DEMO_EVENTS) || '[]'); }
+    function saveEvents(list) { localStorage.setItem(STORAGE_KEYS.DEMO_EVENTS, JSON.stringify(list)); }
+    function getExcuses() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.DEMO_EXCUSES) || '[]'); }
+    function saveExcuses(list) { localStorage.setItem(STORAGE_KEYS.DEMO_EXCUSES, JSON.stringify(list)); }
+    function getAnnouncements() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.DEMO_ANNOUNCEMENTS) || '[]'); }
+    function saveAnnouncements(list) { localStorage.setItem(STORAGE_KEYS.DEMO_ANNOUNCEMENTS, JSON.stringify(list)); }
+    function getExRecords() { return JSON.parse(localStorage.getItem(STORAGE_KEYS.EXHIBITION_DATA) || '[]'); }
+    function saveExRecords(list) { localStorage.setItem(STORAGE_KEYS.EXHIBITION_DATA, JSON.stringify(list)); }
+
+    function getCurrentStudent() {
+      if (!state.session || state.session.role !== 'student') return null;
+      return getStudents().find(s => s.id === state.session.userId) || null;
+    }
+
+    function calcBMI(heightCm, weightKg) {
+      const h = parseFloat(heightCm) / 100;
+      const w = parseFloat(weightKg);
+      if (!h || !w) return { val: 0, cat: 'N/A' };
+      const bmi = +(w / (h * h)).toFixed(1);
+      let cat = 'Normal';
+      if (bmi < 18.5) cat = 'Underweight';
+      else if (bmi >= 25 && bmi < 30) cat = 'Overweight';
+      else if (bmi >= 30) cat = 'Obese';
+      return { val: bmi, cat };
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const colors = type === 'error' ? 'bg-rose-600' : type === 'info' ? 'bg-electric-600' : 'bg-emerald-600';
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto ${colors} text-white px-4 py-3 rounded-xl shadow-xl text-xs font-bold animate-pop flex items-center justify-between gap-3`;
+      el.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()" class="opacity-80 hover:opacity-100">&times;</button>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 4000);
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_KEYS.THEME) || 'dark';
+      document.documentElement.classList.toggle('dark', saved === 'dark');
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_KEYS.THEME, isDark ? 'dark' : 'light');
+      if (state.session) renderActiveTab();
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function renderInterestCheckboxes(containerId, prefix) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      box.innerHTML = SPORTS_CATALOG.map(sp => `
+        <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-950 border border-slate-200 dark:border-navy-700 text-xs font-medium cursor-pointer hover:border-electric-500">
+          <input type="checkbox" name="${prefix}" value="${sp.name}" class="rounded text-emerald-500 focus:ring-0" />
+          <span>${sp.name}</span>
+        </label>
+      `).join('');
+    }
+
+    // ==================== AUTHENTICATION ====================
+    function switchAuthTab(tab) {
+      ['formStudentLogin', 'formStudentReg', 'formAdminLogin'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['tabStudentLogin', 'tabStudentReg', 'tabAdminLogin'].forEach(id => {
+        const btn = document.getElementById(id);
+        btn.classList.remove('bg-white', 'dark:bg-navy-800', 'text-electric-600', 'dark:text-electric-400', 'shadow-sm');
+        btn.classList.add('text-slate-500', 'dark:text-slate-400');
+      });
+
+      const map = {
+        studentLogin: ['formStudentLogin', 'tabStudentLogin'],
+        studentReg: ['formStudentReg', 'tabStudentReg'],
+        adminLogin: ['formAdminLogin', 'tabAdminLogin']
+      };
+      document.getElementById(map[tab][0]).classList.remove('hidden');
+      const activeBtn = document.getElementById(map[tab][1]);
+      activeBtn.classList.add('bg-white', 'dark:bg-navy-800', 'text-electric-600', 'dark:text-electric-400', 'shadow-sm');
+      activeBtn.classList.remove('text-slate-500', 'dark:text-slate-400');
+    }
+
+    function previewRegBMI() {
+      const h = document.getElementById('regHeight').value;
+      const w = document.getElementById('regWeight').value;
+      const { val, cat } = calcBMI(h, w);
+      document.getElementById('regBmiBadge').textContent = `BMI: ${val} (${cat})`;
+    }
+
+    function fillDemoStudent() {
+      document.getElementById('loginIdentifier').value = 'D20221012345';
+      document.getElementById('loginPassword').value = 'athlete123';
+      handleStudentLogin(new Event('submit'));
+    }
+
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const iden = document.getElementById('loginIdentifier').value.trim().toLowerCase();
+      const pass = document.getElementById('loginPassword').value;
+      const stu = getStudents().find(s => (s.matric.toLowerCase() === iden || s.email.toLowerCase() === iden) && s.password === pass);
+      if (!stu) {
+        showToast('Invalid matric number/email or password.', 'error');
+        return;
+      }
+      state.session = { role: 'student', userId: stu.id };
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(state.session));
+      showToast(`Welcome back, ${stu.fullName}!`);
+      launchMainShell();
+    }
+
+    function handleStudentRegister(e) {
+      e.preventDefault();
+      const students = getStudents();
+      const matric = document.getElementById('regMatric').value.trim().toUpperCase();
+      if (students.some(s => s.matric.toUpperCase() === matric)) {
+        showToast('Matric number already registered!', 'error');
+        return;
+      }
+      const interests = Array.from(document.querySelectorAll('input[name="regInt"]:checked')).map(c => c.value);
+      const newStu = {
+        id: 'stu_' + Date.now(),
+        isDemo: false,
+        fullName: document.getElementById('regName').value.trim(),
+        matric,
+        email: document.getElementById('regEmail').value.trim(),
+        password: document.getElementById('regPassword').value,
+        faculty: document.getElementById('regFaculty').value,
+        programme: document.getElementById('regProgramme').value.trim(),
+        semester: parseInt(document.getElementById('regSemester').value, 10) || 1,
+        height: parseFloat(document.getElementById('regHeight').value) || 170,
+        weight: parseFloat(document.getElementById('regWeight').value) || 65,
+        interests: interests.length ? interests : [document.getElementById('regPreferredSport').value],
+        experience: document.getElementById('regExperience').value,
+        preferredSport: document.getElementById('regPreferredSport').value,
+        approvalStatus: 'Pending',
+        assignedSport: 'Pending Assignment',
+        badges: ['Registered Explorer'],
+        leaderboardOptIn: true,
+        assessments: []
+      };
+      students.push(newStu);
+      saveStudents(students);
+      state.session = { role: 'student', userId: newStu.id };
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(state.session));
+      showToast('Account created! Status: Pending Coach Approval.');
+      launchMainShell();
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const id = document.getElementById('adminLoginId').value.trim().toLowerCase();
+      const pass = document.getElementById('adminLoginPass').value;
+      if (id === 'coach@upsi.edu.my' && pass === 'UPSI-ADMIN-2025') {
+        state.session = { role: 'admin', userId: 'admin_upsi' };
+        localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(state.session));
+        showToast('Authenticated as Sports Centre Administrator');
+        launchMainShell();
+      } else {
+        showToast('Invalid Administrator ID or Passcode.', 'error');
+      }
+    }
+
+    function logout() {
+      stopSmartFitCamera();
+      state.session = null;
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      document.getElementById('mainAppShell').classList.add('hidden');
+      document.getElementById('authGateView').classList.remove('hidden');
+    }
+
+    // ==================== SHELL & NAVIGATION ====================
+    const STUDENT_TABS = [
+      { id: 'dashboard', label: 'Dashboard', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
+      { id: 'smartfit', label: 'SmartFit Lab', icon: 'M13 10V3L4 14h7v7l9-11h-7z' },
+      { id: 'recommend', label: 'Sport Match', icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z' },
+      { id: 'card', label: 'Athlete Card', icon: 'M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0' },
+      { id: 'events', label: 'Events', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
+      { id: 'excuse', label: 'Excuse Letter', icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' },
+      { id: 'challenges', label: 'Challenges', icon: 'M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z' },
+      { id: 'profile', label: 'Profile', icon: 'M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z' }
+    ];
+
+    const ADMIN_TABS = [
+      { id: 'adminOverview', label: 'Overview', icon: 'M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z' },
+      { id: 'adminAthletes', label: 'Athletes', icon: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z' },
+      { id: 'adminEvents', label: 'Events & News', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
+      { id: 'adminExcuses', label: 'Excuse Requests', icon: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z' }
+    ];
+
+    function launchMainShell() {
+      document.getElementById('authGateView').classList.add('hidden');
+      document.getElementById('exhibitionView').classList.add('hidden');
+      document.getElementById('mainAppShell').classList.remove('hidden');
+
+      const isAdmin = state.session.role === 'admin';
+      state.activeTab = isAdmin ? 'adminOverview' : 'dashboard';
+      document.getElementById('sidebarRoleLabel').textContent = isAdmin ? 'Administrator Portal' : 'Student-Athlete Portal';
+      if (isAdmin) {
+        document.getElementById('sidebarUserName').textContent = 'UPSI Sports Coach';
+        document.getElementById('sidebarUserSub').textContent = 'Admin (Demo Mode)';
+      } else {
+        const stu = getCurrentStudent();
+        document.getElementById('sidebarUserName').textContent = stu ? stu.fullName : 'Student';
+        document.getElementById('sidebarUserSub').textContent = stu ? stu.matric : '';
+      }
+      renderNav();
+      renderActiveTab();
+    }
+
+    function renderNav() {
+      const tabs = state.session.role === 'admin' ? ADMIN_TABS : STUDENT_TABS;
+      document.getElementById('desktopNavList').innerHTML = tabs.map(t => {
+        const active = state.activeTab === t.id;
+        return `
+          <button onclick="SamsApp.switchTab('${t.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold transition ${active ? 'bg-gradient-to-r from-electric-500/15 to-emerald-500/15 text-electric-600 dark:text-electric-400 border border-electric-500/30' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-navy-800'}">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${t.icon}"/></svg>
+            <span>${t.label}</span>
+          </button>`;
+      }).join('');
+
+      const mobileTabs = tabs.slice(0, 5);
+      document.getElementById('mobileBottomNav').innerHTML = mobileTabs.map(t => {
+        const active = state.activeTab === t.id;
+        return `
+          <button onclick="SamsApp.switchTab('${t.id}')" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-lg text-[10px] font-bold ${active ? 'text-electric-500' : 'text-slate-500 dark:text-slate-400'}">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${t.icon}"/></svg>
+            <span>${t.label.split(' ')[0]}</span>
+          </button>`;
+      }).join('');
+    }
+
+    function switchTab(tabId) {
+      if (state.activeTab === 'smartfit' && tabId !== 'smartfit') {
+        stopSmartFitCamera();
+      }
+      state.activeTab = tabId;
+      renderNav();
+      renderActiveTab();
+    }
+
+    function renderActiveTab() {
+      const container = document.getElementById('appContentArea');
+      const allTabs = [...STUDENT_TABS, ...ADMIN_TABS];
+      const found = allTabs.find(t => t.id === state.activeTab);
+      document.getElementById('pageTitle').textContent = found ? found.label : 'SAMS 360';
+
+      Object.values(state.charts).forEach(ch => { if (ch && ch.destroy) ch.destroy(); });
+      state.charts = {};
+
+      if (state.session.role === 'student') {
+        const stu = getCurrentStudent();
+        if (!stu) { logout(); return; }
+        switch (state.activeTab) {
+          case 'dashboard': renderStudentDashboard(container, stu); break;
+          case 'smartfit': renderSmartFitLab(container, stu); break;
+          case 'recommend': renderSportRecommendations(container, stu); break;
+          case 'card': renderDigitalCard(container, stu); break;
+          case 'events': renderStudentEvents(container, stu); break;
+          case 'excuse': renderExcusePortal(container, stu); break;
+          case 'challenges': renderChallenges(container, stu); break;
+          case 'profile': renderStudentProfile(container, stu); break;
+        }
+      } else {
+        switch (state.activeTab) {
+          case 'adminOverview': renderAdminOverview(container); break;
+          case 'adminAthletes': renderAdminAthletes(container); break;
+          case 'adminEvents': renderAdminEvents(container); break;
+          case 'adminExcuses': renderAdminExcuses(container); break;
+        }
+      }
+    }
+
+    // ==================== STUDENT: 1. PERFORMANCE DASHBOARD ====================
+    function computeFitnessMetrics(stu) {
+      const assess = stu.assessments || [];
+      const latestScore = assess.length ? assess[assess.length - 1].score : 0;
+      const avgScore = assess.length ? Math.round(assess.reduce((a, b) => a + b.score, 0) / assess.length) : 0;
+      const bestSquat = Math.max(0, ...assess.filter(a => a.exercise === 'Squat').map(a => a.reps));
+      const bestPushup = Math.max(0, ...assess.filter(a => a.exercise === 'Push-up').map(a => a.reps));
+      const bestPlank = Math.max(0, ...assess.filter(a => a.exercise === 'Plank').map(a => a.duration));
+      const bestJJ = Math.max(0, ...assess.filter(a => a.exercise === 'Jumping Jack').map(a => a.reps));
+      return { latestScore, avgScore, bestSquat, bestPushup, bestPlank, bestJJ, count: assess.length };
+    }
+
+    function renderStudentDashboard(el, stu) {
+      const m = computeFitnessMetrics(stu);
+      const events = getEvents();
+      const nextEvent = events[0];
+      const daysToNext = nextEvent ? Math.max(0, Math.ceil((new Date(nextEvent.date) - new Date()) / 86400000)) : 14;
+      const strokeDash = 251.2;
+      const dashOffset = strokeDash - (strokeDash * (m.avgScore / 100));
+
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Circular Fitness Gauge Card -->
+          <div class="lg:col-span-4 bg-gradient-to-br from-navy-900 via-navy-800 to-emerald-900 text-white rounded-3xl p-6 shadow-xl border border-electric-500/20 flex items-center justify-between">
+            <div class="space-y-2">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300">Overall Fitness Index</span>
+              <h3 class="text-2xl font-black">${stu.fullName.split(' ')[0]}'s Score</h3>
+              <p class="text-xs text-slate-300">Based on ${m.count} recorded SmartFit session(s)</p>
+              <button onclick="SamsApp.switchTab('smartfit')" class="mt-2 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-xs font-bold shadow">Start New Assessment &rarr;</button>
+            </div>
+            <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
+              <svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.12)" stroke-width="10" fill="none"/>
+                <circle cx="50" cy="50" r="40" stroke="#10B981" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${strokeDash}" stroke-dashoffset="${dashOffset}"/>
+              </svg>
+              <div class="absolute text-center">
+                <span class="text-2xl font-black">${m.avgScore}</span>
+                <span class="block text-[10px] text-slate-300">/100</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Personal Best Records -->
+          <div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-navy-700 shadow-sm">
+              <p class="text-xs font-bold text-slate-500 uppercase">Best Squats</p>
+              <p class="text-3xl font-black text-electric-500 mt-1">${m.bestSquat}</p>
+              <p class="text-[11px] text-slate-400 mt-1">reps / session</p>
+            </div>
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-navy-700 shadow-sm">
+              <p class="text-xs font-bold text-slate-500 uppercase">Best Push-ups</p>
+              <p class="text-3xl font-black text-emerald-500 mt-1">${m.bestPushup}</p>
+              <p class="text-[11px] text-slate-400 mt-1">reps / session</p>
+            </div>
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-navy-700 shadow-sm">
+              <p class="text-xs font-bold text-slate-500 uppercase">Best Plank</p>
+              <p class="text-3xl font-black text-amber-500 mt-1">${m.bestPlank}s</p>
+              <p class="text-[11px] text-slate-400 mt-1">hold duration</p>
+            </div>
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-navy-700 shadow-sm">
+              <p class="text-xs font-bold text-slate-500 uppercase">Next Comp</p>
+              <p class="text-3xl font-black text-purple-500 mt-1">${daysToNext}d</p>
+              <p class="text-[11px] text-slate-400 mt-1 truncate">${nextEvent ? nextEvent.title : 'TBA'}</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+          <div class="bg-white dark:bg-navy-900 rounded-3xl p-5 border border-slate-200 dark:border-navy-700 shadow-sm">
+            <h4 class="font-bold text-sm mb-3">Fitness Score Progression</h4>
+            <div class="h-56"><canvas id="chartProgression"></canvas></div>
+          </div>
+          <div class="bg-white dark:bg-navy-900 rounded-3xl p-5 border border-slate-200 dark:border-navy-700 shadow-sm">
+            <h4 class="font-bold text-sm mb-3">Athletic Profile Radar</h4>
+            <div class="h-56"><canvas id="chartRadar"></canvas></div>
+          </div>
+          <div class="bg-white dark:bg-navy-900 rounded-3xl p-5 border border-slate-200 dark:border-navy-700 shadow-sm">
+            <h4 class="font-bold text-sm mb-3">Exercise Output Comparison</h4>
+            <div class="h-56"><canvas id="chartBar"></canvas></div>
+          </div>
+        </div>
+
+        <!-- History Table + Export -->
+        <div class="bg-white dark:bg-navy-900 rounded-3xl p-5 border border-slate-200 dark:border-navy-700 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h4 class="font-bold text-base">Assessment History</h4>
+            <button onclick="SamsApp.exportStudentCSV()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">Export Data to CSV (SPSS)</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="border-b border-slate-200 dark:border-navy-700 text-slate-500 uppercase">
+                <tr><th class="py-2.5 px-3">Date</th><th class="py-2.5 px-3">Exercise</th><th class="py-2.5 px-3">Reps</th><th class="py-2.5 px-3">Duration</th><th class="py-2.5 px-3">Mode</th><th class="py-2.5 px-3">Score</th></tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100 dark:divide-navy-800">
+                ${stu.assessments.length ? stu.assessments.slice().reverse().map(a => `
+                  <tr>
+                    <td class="py-2.5 px-3">${a.date}</td>
+                    <td class="py-2.5 px-3 font-bold">${a.exercise}</td>
+                    <td class="py-2.5 px-3">${a.reps}</td>
+                    <td class="py-2.5 px-3">${a.duration}s</td>
+                    <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-electric-500/15 text-electric-500 font-semibold">${a.mode}</span></td>
+                    <td class="py-2.5 px-3 font-black text-emerald-500">${a.score}</td>
+                  </tr>
+                `).join('') : `<tr><td colspan="6" class="py-6 text-center text-slate-400">No assessments recorded yet. Visit SmartFit Lab!</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+
+      // Render Charts
+      const assess = stu.assessments;
+      const labels = assess.length ? assess.map(a => a.date) : ['No Data'];
+      const scores = assess.length ? assess.map(a => a.score) : [0];
+
+      state.charts.prog = new Chart(document.getElementById('chartProgression'), {
+        type: 'line',
+        data: { labels, datasets: [{ label: 'Score', data: scores, borderColor: '#10B981', backgroundColor: 'rgba(16,185,129,0.15)', fill: true, tension: 0.35 }] },
+        options: { responsive: true, maintainAspectRatio: false, scales: { y: { min: 0, max: 100 } } }
+      });
+
+      state.charts.radar = new Chart(document.getElementById('chartRadar'), {
+        type: 'radar',
+        data: {
+          labels: ['Leg Power', 'Upper Body', 'Core', 'Agility', 'Consistency'],
+          datasets: [{
+            label: 'Athlete Metrics',
+            data: [Math.min(100, m.bestSquat * 3), Math.min(100, m.bestPushup * 4), Math.min(100, m.bestPlank * 1.5), Math.min(100, m.bestJJ * 2.2), Math.min(100, m.count * 20)],
+            borderColor: '#0EA5E9',
+            backgroundColor: 'rgba(14,165,233,0.2)'
+          }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, scales: { r: { min: 0, max: 100 } } }
+      });
+
+      state.charts.bar = new Chart(document.getElementById('chartBar'), {
+        type: 'bar',
+        data: {
+          labels: ['Squats', 'Push-ups', 'Plank (s)', 'Jumping Jacks'],
+          datasets: [{ label: 'Personal Best', data: [m.bestSquat, m.bestPushup, m.bestPlank, m.bestJJ], backgroundColor: ['#0EA5E9', '#10B981', '#F59E0B', '#8B5CF6'], borderRadius: 8 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    // ==================== STUDENT: 2. SMARTFIT FITNESS LAB ====================
+    function renderSmartFitLab(el, stu) {
+      const sf = state.smartFit;
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 space-y-4">
+            <!-- Exercise Selector -->
+            <div class="bg-white dark:bg-navy-900 rounded-3xl p-5 border border-slate-200 dark:border-navy-700 shadow-sm">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <h3 class="font-extrabold text-base">Select Assessment Exercise</h3>
+                <button onclick="SamsApp.openModal('sensorPreflightModal')" class="px-3 py-1.5 rounded-xl bg-electric-500/15 text-electric-500 text-xs font-bold border border-electric-500/30">Switch Camera / Manual</button>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                ${[
+                  { id: 'squat', label: 'Squat (AI / Manual)' },
+                  { id: 'pushup', label: 'Push-up (Manual)' },
+                  { id: 'plank', label: 'Plank (Timer)' },
+                  { id: 'jumpingjack', label: 'Jumping Jack' }
+                ].map(ex => `
+                  <button onclick="SamsApp.selectSmartFitExercise('${ex.id}')" class="py-2.5 px-3 rounded-xl text-xs font-bold border transition ${sf.exercise === ex.id ? 'bg-gradient-to-r from-electric-500 to-emerald-500 text-white border-transparent shadow' : 'bg-slate-50 dark:bg-navy-950 border-slate-200 dark:border-navy-700'}">${ex.label}</button>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Camera / Simulation Viewport -->
+            <div class="bg-navy-950 rounded-3xl overflow-hidden border border-navy-700 relative aspect-video flex items-center justify-center shadow-xl">
+              <video id="sfVideo" class="hidden w-full h-full object-cover" playsinline muted></video>
+              <canvas id="sfCanvas" class="hidden absolute inset-0 w-full h-full object-cover"></canvas>
+              <div id="sfOverlayPlaceholder" class="p-6 text-center space-y-3 max-w-md">
+                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-400">LOW-SPEC OPTIMIZED</span>
+                <h4 class="text-white font-extrabold text-lg">${sf.exercise === 'squat' ? 'MediaPipe Squat Counter Ready' : 'Interactive Timer & Manual Counter'}</h4>
+                <p class="text-xs text-slate-300">
+                  ${sf.exercise === 'squat'
+                    ? 'Click "Launch Camera / Manual" to grant camera permission for automatic knee-angle squat detection, or choose Manual Mode.'
+                    : 'This exercise uses an accurate countdown timer and manual repetition logging.'}
+                </p>
+                ${sf.exercise === 'squat' ? `<button onclick="SamsApp.openModal('sensorPreflightModal')" class="px-5 py-2.5 rounded-xl bg-electric-500 hover:bg-electric-600 text-white text-xs font-bold shadow-lg">Launch Camera / Manual</button>` : ''}
+              </div>
+              <div id="sfLiveAngleBadge" class="hidden absolute top-3 left-3 px-3 py-1 rounded-lg bg-navy-900/80 text-emerald-400 text-xs font-mono font-bold">Knee Angle: 175°</div>
+            </div>
+          </div>
+
+          <!-- Controls & Live Counters -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="bg-white dark:bg-navy-900 rounded-3xl p-6 border border-slate-200 dark:border-navy-700 shadow-sm space-y-5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Live Telemetry</span>
+                <span id="sfModeBadge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-500/15 text-amber-500">${sf.mode === 'camera' ? 'Camera AI Active' : 'Manual Simulation Mode'}</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 text-center">
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-800">
+                  <p class="text-xs text-slate-500 font-bold uppercase">Timer</p>
+                  <p id="sfTimerVal" class="text-4xl font-black text-electric-500 mt-1">${sf.seconds}s</p>
+                  <p class="text-[10px] text-slate-400">Target: ${sf.timerLimit}s</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-800">
+                  <p class="text-xs text-slate-500 font-bold uppercase">Repetitions</p>
+                  <p id="sfRepVal" class="text-4xl font-black text-emerald-500 mt-1">${sf.reps}</p>
+                  <p class="text-[10px] text-slate-400">${sf.exercise === 'plank' ? 'Hold Mode' : 'Counted Reps'}</p>
+                </div>
+              </div>
+
+              <!-- Manual Tap Button -->
+              <button id="sfManualTapBtn" onclick="SamsApp.incrementManualRep()" class="${sf.exercise === 'plank' ? 'hidden' : ''} w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-electric-500 text-white font-black text-base shadow-lg active:scale-95 transition">
+                +1 REP (Manual Tap)
+              </button>
+
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="SamsApp.startSmartFitTimer()" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">Start</button>
+                <button onclick="SamsApp.stopSmartFitTimer()" class="py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold">Stop</button>
+                <button onclick="SamsApp.resetSmartFit()" class="py-2.5 rounded-xl bg-slate-200 dark:bg-navy-800 text-xs font-bold">Reset</button>
+              </div>
+
+              <button onclick="SamsApp.saveSmartFitResult()" class="w-full py-3 rounded-xl bg-navy-900 dark:bg-electric-600 hover:opacity-90 text-white font-bold text-sm shadow">Save Assessment to Profile</button>
+
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-navy-950 text-xs text-slate-600 dark:text-slate-300 space-y-1">
+                <p class="font-bold text-electric-500">Exercise Instructions:</p>
+                <p>${getExerciseInstruction(sf.exercise)}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function getExerciseInstruction(ex) {
+      if (ex === 'squat') return 'Stand sideways or 45° to the camera, feet shoulder-width apart. Lower hips until thighs are parallel, then stand tall.';
+      if (ex === 'pushup') return 'Keep body in a straight plank line, lower chest toward the floor, and push back up cleanly.';
+      if (ex === 'plank') return 'Hold forearm plank with neutral spine and engaged core. Press Start to begin timer.';
+      return 'Jump feet out wide while raising arms overhead, then return cleanly to starting position.';
+    }
+
+    function selectSmartFitExercise(ex) {
+      stopSmartFitCamera();
+      stopSmartFitTimer();
+      state.smartFit.exercise = ex;
+      state.smartFit.reps = 0;
+      state.smartFit.seconds = 0;
+      state.smartFit.timerLimit = ex === 'plank' ? 60 : 30;
+      renderActiveTab();
+    }
+
+    function useManualSimulationMode() {
+      closeModal('sensorPreflightModal');
+      stopSmartFitCamera();
+      state.smartFit.mode = 'manual';
+      const badge = document.getElementById('sfModeBadge');
+      if (badge) badge.textContent = 'Manual Simulation Mode';
+      showToast('Switched to Manual Simulation Mode.', 'info');
+    }
+
+    async function grantSmartFitCamera() {
+      closeModal('sensorPreflightModal');
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        showToast('Camera API unavailable on this browser. Falling back to Manual Mode.', 'error');
+        useManualSimulationMode();
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' }, audio: false });
+        state.smartFit.cameraStream = stream;
+        state.smartFit.mode = 'camera';
+        const video = document.getElementById('sfVideo');
+        const canvas = document.getElementById('sfCanvas');
+        const placeholder = document.getElementById('sfOverlayPlaceholder');
+        const angleBadge = document.getElementById('sfLiveAngleBadge');
+        if (!video || !canvas) return;
+        video.srcObject = stream;
+        await video.play();
+        video.classList.remove('hidden');
+        canvas.classList.remove('hidden');
+        if (placeholder) placeholder.classList.add('hidden');
+        if (angleBadge) angleBadge.classList.remove('hidden');
+        document.getElementById('sfModeBadge').textContent = 'Camera AI Active';
+
+        initMediaPipeSquat(video, canvas, (angle) => {
+          // Low-pass exponential filter (alpha = 0.28) to smooth jitter on low-spec webcams
+          state.smartFit.filteredKneeAngle = 0.28 * angle + 0.72 * state.smartFit.filteredKneeAngle;
+          const smoothed = Math.round(state.smartFit.filteredKneeAngle);
+          if (angleBadge) angleBadge.textContent = `Knee Angle: ${smoothed}°`;
+          if (smoothed < 105 && state.smartFit.squatStage === 'up') {
+            state.smartFit.squatStage = 'down';
+          } else if (smoothed > 155 && state.smartFit.squatStage === 'down') {
+            state.smartFit.squatStage = 'up';
+            state.smartFit.reps += 1;
+            const repEl = document.getElementById('sfRepVal');
+            if (repEl) repEl.textContent = state.smartFit.reps;
+          }
+        });
+        showToast('Camera AI activated! Perform squats in view.');
+      } catch (err) {
+        showToast('Camera permission denied or unavailable. Switched to Manual Mode.', 'error');
+        useManualSimulationMode();
+      }
+    }
+
+    function initMediaPipeSquat(videoEl, canvasEl, onAngleCallback) {
+      if (typeof Pose === 'undefined') {
+        showToast('MediaPipe CDN offline. Using Manual Tap Mode.', 'info');
+        useManualSimulationMode();
+        return;
+      }
+      const ctx = canvasEl.getContext('2d');
+      const pose = new Pose({ locateFile: (file) => `https://cdn.jsdelivr.net/npm/@mediapipe/pose@0.5.1675469404/${file}` });
+      pose.setOptions({ modelComplexity: 0, smoothLandmarks: true, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
+      pose.onResults((results) => {
+        if (!state.smartFit.cameraStream) return;
+        canvasEl.width = videoEl.videoWidth || 640;
+        canvasEl.height = videoEl.videoHeight || 480;
+        ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+        if (results.poseLandmarks) {
+          const lm = results.poseLandmarks;
+          const hip = lm[24], knee = lm[26], ankle = lm[28];
+          if (hip && knee && ankle && hip.visibility > 0.4 && knee.visibility > 0.4) {
+            const rad = Math.atan2(ankle.y - knee.y, ankle.x - knee.x) - Math.atan2(hip.y - knee.y, hip.x - knee.x);
+            let deg = Math.abs((rad * 180) / Math.PI);
+            if (deg > 180) deg = 360 - deg;
+            onAngleCallback(deg);
+            // Draw minimal skeleton points
+            ctx.fillStyle = '#10B981';
+            [hip, knee, ankle].forEach(pt => {
+              ctx.beginPath();
+              ctx.arc(pt.x * canvasEl.width, pt.y * canvasEl.height, 7, 0, 2 * Math.PI);
+              ctx.fill();
+            });
+          }
+        }
+      });
+
+      const processFrame = async () => {
+        if (!state.smartFit.cameraStream) return;
+        if (videoEl.readyState >= 2) {
+          await pose.send({ image: videoEl });
+        }
+        requestAnimationFrame(processFrame);
+      };
+      requestAnimationFrame(processFrame);
+    }
+
+    function stopSmartFitCamera() {
+      if (state.smartFit.cameraStream) {
+        state.smartFit.cameraStream.getTracks().forEach(t => t.stop());
+        state.smartFit.cameraStream = null;
+      }
+    }
+
+    function incrementManualRep() {
+      state.smartFit.reps += 1;
+      const el = document.getElementById('sfRepVal');
+      if (el) el.textContent = state.smartFit.reps;
+    }
+
+    function startSmartFitTimer() {
+      if (state.smartFit.intervalId) return;
+      state.smartFit.intervalId = setInterval(() => {
+        state.smartFit.seconds += 1;
+        const el = document.getElementById('sfTimerVal');
+        if (el) el.textContent = `${state.smartFit.seconds}s`;
+      }, 1000);
+    }
+
+    function stopSmartFitTimer() {
+      clearInterval(state.smartFit.intervalId);
+      state.smartFit.intervalId = null;
+    }
+
+    function resetSmartFit() {
+      stopSmartFitTimer();
+      state.smartFit.reps = 0;
+      state.smartFit.seconds = 0;
+      const t = document.getElementById('sfTimerVal');
+      const r = document.getElementById('sfRepVal');
+      if (t) t.textContent = '0s';
+      if (r) r.textContent = '0';
+    }
+
+    function saveSmartFitResult() {
+      stopSmartFitTimer();
+      const sf = state.smartFit;
+      if (sf.exercise !== 'plank' && sf.reps === 0) {
+        showToast('Please record at least 1 repetition before saving.', 'error');
+        return;
+      }
+      if (sf.exercise === 'plank' && sf.seconds < 5) {
+        showToast('Hold plank for at least 5 seconds to record.', 'error');
+        return;
+      }
+      const duration = sf.seconds || sf.timerLimit;
+      const exLabel = { squat: 'Squat', pushup: 'Push-up', plank: 'Plank', jumpingjack: 'Jumping Jack' }[sf.exercise];
+      let score = 50;
+      if (sf.exercise === 'plank') score = Math.min(100, Math.round(40 + duration * 0.8));
+      else score = Math.min(100, Math.round(45 + sf.reps * 1.6));
+
+      const students = getStudents();
+      const idx = students.findIndex(s => s.id === state.session.userId);
+      if (idx === -1) return;
+      students[idx].assessments.push({
+        date: new Date().toISOString().slice(0, 10),
+        exercise: exLabel,
+        reps: sf.exercise === 'plank' ? 1 : sf.reps,
+        duration,
+        score,
+        mode: sf.mode === 'camera' ? 'Camera AI' : 'Manual'
+      });
+      if (!students[idx].badges.includes('SmartFit Finisher')) students[idx].badges.push('SmartFit Finisher');
+      saveStudents(students);
+      showToast(`${exLabel} saved! Preliminary Score: ${score}/100`);
+      resetSmartFit();
+    }
+
+    // ==================== STUDENT: 3. ADAPTIVE SPORT RECOMMENDATION ====================
+    function computeSportRecommendations(stu) {
+      const m = computeFitnessMetrics(stu);
+      const legScore = Math.min(100, m.bestSquat * 3.2);
+      const upperScore = Math.min(100, m.bestPushup * 4);
+      const coreScore = Math.min(100, m.bestPlank * 1.6);
+      const agilityScore = Math.min(100, m.bestJJ * 2.3);
+
+      const expBonus = stu.experience === 'Competitive' ? 12 : stu.experience === 'Intermediate' ? 7 : 3;
+
+      const scored = SPORTS_CATALOG.map(sp => {
+        let total = 55 + expBonus;
+        if (stu.interests.includes(sp.name)) total += 18;
+        if (stu.preferredSport === sp.name) total += 10;
+        if (sp.traits.includes('legPower')) total += legScore * 0.12;
+        if (sp.traits.includes('upperBody')) total += upperScore * 0.12;
+        if (sp.traits.includes('core')) total += coreScore * 0.12;
+        if (sp.traits.includes('agility') || sp.traits.includes('endurance')) total += agilityScore * 0.12;
+
+        const matchPct = Math.min(98, Math.round(total));
+        const strengths = [];
+        if (stu.interests.includes(sp.name)) strengths.push('Strong personal interest alignment');
+        if (legScore >= 60 && sp.traits.includes('legPower')) strengths.push('Solid lower-body squat power');
+        if (coreScore >= 60 && sp.traits.includes('core')) strengths.push('Good core stability from plank records');
+        if (!strengths.length) strengths.push('Balanced foundational readiness');
+
+        const improve = [];
+        if (legScore < 60) improve.push('Build squat endurance (target 25+ reps/30s)');
+        if (upperScore < 55) improve.push('Increase upper-body push-up conditioning');
+        if (coreScore < 55) improve.push('Extend plank hold toward 45–60 seconds');
+
+        return { ...sp, matchPct, strengths, improve };
+      });
+
+      return scored.sort((a, b) => b.matchPct - a.matchPct).slice(0, 3);
+    }
+
+    function renderSportRecommendations(el, stu) {
+      const top3 = computeSportRecommendations(stu);
+      el.innerHTML = `
+        <div class="p-4 rounded-2xl bg-electric-500/10 border border-electric-500/25 text-xs text-slate-700 dark:text-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <span><strong>Transparent Rule-Based Engine:</strong> Recommendations combine your recorded SmartFit metrics, experience level, and sport interests. BMI is never used to disqualify athletes. Final competitive squad assignment requires Coach/Admin approval.</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          ${top3.map((rec, i) => `
+            <div class="bg-white dark:bg-navy-900 rounded-3xl p-6 border ${i === 0 ? 'border-emerald-500 shadow-xl' : 'border-slate-200 dark:border-navy-700 shadow-sm'} flex flex-col justify-between space-y-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${i === 0 ? 'bg-emerald-500 text-white' : 'bg-slate-100 dark:bg-navy-800 text-slate-500'}">#${i + 1} Match</span>
+                  <span class="text-xl font-black text-electric-500">${rec.matchPct}%</span>
+                </div>
+                <h3 class="text-2xl font-black">${rec.name}</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${rec.desc}</p>
+              </div>
+              <div class="space-y-3 text-xs">
+                <div>
+                  <p class="font-bold text-emerald-500 uppercase text-[10px]">Strengths</p>
+                  <ul class="list-disc pl-4 text-slate-600 dark:text-slate-300">${rec.strengths.map(s => `<li>${s}</li>`).join('')}</ul>
+                </div>
+                <div>
+                  <p class="font-bold text-amber-500 uppercase text-[10px]">Areas to Improve</p>
+                  <ul class="list-disc pl-4 text-slate-600 dark:text-slate-300">${rec.improve.length ? rec.improve.map(s => `<li>${s}</li>`).join('') : '<li>Maintain current conditioning</li>'}</ul>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 dark:bg-navy-950">
+                  <p class="font-bold text-electric-500 text-[10px] uppercase">Beginner Training Tip</p>
+                  <p class="text-slate-600 dark:text-slate-300 mt-0.5">Practice 3x weekly: 20 mins skill drills + 15 mins SmartFit bodyweight circuit.</p>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // ==================== STUDENT: 4. DIGITAL ATHLETE CARD ====================
+    function renderDigitalCard(el, stu) {
+      const m = computeFitnessMetrics(stu);
+      const topSport = stu.assignedSport !== 'Pending Assignment' ? stu.assignedSport : (computeSportRecommendations(stu)[0]?.name || stu.preferredSport);
+      el.innerHTML = `
+        <div class="max-w-lg mx-auto space-y-5">
+          <div id="digitalAthleteCardEl" class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-navy-950 via-navy-800 to-emerald-900 text-white border border-electric-400/40 shadow-2xl space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[10px] font-extrabold tracking-widest uppercase text-emerald-400">UPSI SAMS 360 ATHLETE PASS</p>
+                <p class="text-xs text-slate-300">Privacy-Safe Digital Card</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-[11px] font-bold ${stu.approvalStatus === 'Approved' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40' : 'bg-amber-500/20 text-amber-300 border border-amber-400/40'}">${stu.approvalStatus}</span>
+            </div>
+
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-electric-500 to-emerald-500 flex items-center justify-center text-2xl font-black shadow-lg">${stu.fullName.charAt(0)}</div>
+              <div>
+                <h3 class="text-xl font-black">${stu.fullName}</h3>
+                <p class="text-xs text-slate-300">${stu.faculty} &bull; ${stu.programme}</p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-white/10">
+                <p class="text-[10px] uppercase text-slate-300">Primary Sport</p>
+                <p class="text-lg font-black text-emerald-400">${topSport}</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-white/10">
+                <p class="text-[10px] uppercase text-slate-300">Fitness Index</p>
+                <p class="text-lg font-black text-electric-400">${m.avgScore} / 100</p>
+              </div>
+            </div>
+
+            <div>
+              <p class="text-[10px] uppercase text-slate-300 mb-1.5">Earned Badges</p>
+              <div class="flex flex-wrap gap-1.5">
+                ${stu.badges.map(b => `<span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-[11px] font-bold border border-amber-400/30">${b}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+
+          <button onclick="SamsApp.downloadCardImage('digitalAthleteCardEl', 'SAMS360-Athlete-Card.png')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-electric-500 to-emerald-500 text-white font-bold text-sm shadow-lg">Download Privacy-Safe Card (PNG)</button>
+        </div>
+      `;
+    }
+
+    async function downloadCardImage(elementId, filename) {
+      const target = document.getElementById(elementId);
+      if (!target || typeof html2canvas === 'undefined') {
+        showToast('Image export library unavailable offline.', 'error');
+        return;
+      }
+      const canvas = await html2canvas(target, { backgroundColor: null, scale: 2 });
+      const link = document.createElement('a');
+      link.download = filename;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Card image downloaded!');
+    }
+
+    // ==================== STUDENT: 5. EVENTS & ANNOUNCEMENTS ====================
+    function renderStudentEvents(el, stu) {
+      const events = getEvents();
+      const anns = getAnnouncements();
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <div class="lg:col-span-2 space-y-4">
+            <h3 class="font-extrabold text-lg">Upcoming Competitions, Training &amp; Recruitment</h3>
+            ${events.map(ev => {
+              const joined = ev.registeredMatric.includes(stu.matric);
+              return `
+                <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div class="space-y-1">
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-electric-500/15 text-electric-500 uppercase">${ev.type} &bull; ${ev.sport}</span>
+                    <h4 class="font-extrabold text-base">${ev.title}</h4>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">${ev.date} at ${ev.time} &bull; ${ev.venue}</p>
+                  </div>
+                  <button onclick="SamsApp.toggleEventReg('${ev.id}')" class="shrink-0 px-4 py-2.5 rounded-xl text-xs font-bold transition ${joined ? 'bg-emerald-500/15 text-emerald-500 border border-emerald-500/30' : 'bg-electric-500 hover:bg-electric-600 text-white'}">
+                    ${joined ? 'Registered ✓' : 'Register Now'}
+                  </button>
+                </div>`;
+            }).join('')}
+          </div>
+
+          <div class="space-y-4">
+            <h3 class="font-extrabold text-lg">Announcements</h3>
+            ${anns.map(a => `
+              <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-navy-700 shadow-sm space-y-1">
+                <p class="text-[10px] text-slate-400">${a.date}</p>
+                <h4 class="font-bold text-sm text-emerald-500">${a.title}</h4>
+                <p class="text-xs text-slate-600 dark:text-slate-300">${a.body}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleEventReg(evId) {
+      const stu = getCurrentStudent();
+      const events = getEvents();
+      const ev = events.find(e => e.id === evId);
+      if (!ev || !stu) return;
+      if (ev.registeredMatric.includes(stu.matric)) {
+        ev.registeredMatric = ev.registeredMatric.filter(m => m !== stu.matric);
+        showToast('Event registration cancelled.', 'info');
+      } else {
+        ev.registeredMatric.push(stu.matric);
+        showToast(`Registered for ${ev.title}!`);
+      }
+      saveEvents(events);
+      renderActiveTab();
+    }
+
+    // ==================== STUDENT: 6. ACADEMIC EXCUSE PORTAL ====================
+    function renderExcusePortal(el, stu) {
+      const myExcuses = getExcuses().filter(x => x.studentId === stu.id);
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <form onsubmit="SamsApp.submitExcuse(event)" class="lg:col-span-5 bg-white dark:bg-navy-900 rounded-3xl p-6 border border-slate-200 dark:border-navy-700 shadow-sm space-y-3">
+            <h3 class="font-extrabold text-base">Submit Academic Excuse Request</h3>
+            <p class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-600 dark:text-amber-400">
+              Disclaimer: Sports Administrator approval verifies athletic participation only and does not replace official Faculty/Senate academic approval.
+            </p>
+            <input type="text" id="excComp" required placeholder="Competition / Tournament Name" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-xs outline-none" />
+            <input type="text" id="excDates" required placeholder="Dates (e.g. 2025-05-18 to 2025-05-20)" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-xs outline-none" />
+            <input type="text" id="excVenue" required placeholder="Venue" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-xs outline-none" />
+            <input type="text" id="excCourses" required placeholder="Affected Course Codes (e.g. MTD3023, MTS3013)" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-xs outline-none" />
+            <textarea id="excReason" required rows="3" placeholder="Reason for absence..." class="w-full px-3 py-2.5 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-xs outline-none"></textarea>
+            <div>
+              <label class="block text-[11px] text-slate-500 mb-1">Supporting Letter Filename (Optional)</label>
+              <input type="file" id="excFile" class="w-full text-xs" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-electric-500 to-emerald-500 text-white font-bold text-xs shadow">Submit Excuse Request</button>
+          </form>
+
+          <div class="lg:col-span-7 space-y-3">
+            <h3 class="font-extrabold text-base">My Request Status</h3>
+            ${myExcuses.length ? myExcuses.slice().reverse().map(x => `
+              <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 shadow-sm space-y-2">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-bold text-sm">${x.competition}</h4>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold ${x.status === 'Approved' ? 'bg-emerald-500/15 text-emerald-500' : x.status === 'Rejected' ? 'bg-rose-500/15 text-rose-500' : 'bg-amber-500/15 text-amber-500'}">${x.status}</span>
+                </div>
+                <p class="text-xs text-slate-500">${x.dates} &bull; ${x.venue} &bull; Courses: <strong>${x.courses}</strong></p>
+                <p class="text-xs text-slate-600 dark:text-slate-300">${x.reason}</p>
+                ${x.adminFeedback ? `<p class="p-2.5 rounded-lg bg-slate-50 dark:bg-navy-950 text-[11px] text-electric-500"><strong>Admin Feedback:</strong> ${x.adminFeedback}</p>` : ''}
+              </div>
+            `).join('') : `<div class="p-8 rounded-2xl bg-white dark:bg-navy-900 text-center text-xs text-slate-400 border border-slate-200 dark:border-navy-700">No excuse requests submitted yet.</div>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function submitExcuse(e) {
+      e.preventDefault();
+      const stu = getCurrentStudent();
+      const fileEl = document.getElementById('excFile');
+      const excuses = getExcuses();
+      excuses.push({
+        id: 'exc_' + Date.now(),
+        studentId: stu.id,
+        studentName: stu.fullName,
+        matric: stu.matric,
+        competition: document.getElementById('excComp').value.trim(),
+        dates: document.getElementById('excDates').value.trim(),
+        venue: document.getElementById('excVenue').value.trim(),
+        courses: document.getElementById('excCourses').value.trim(),
+        reason: document.getElementById('excReason').value.trim(),
+        attachmentRef: fileEl.files[0] ? fileEl.files[0].name : 'No attachment',
+        status: 'Pending',
+        adminFeedback: ''
+      });
+      saveExcuses(excuses);
+      showToast('Excuse request submitted for Sports Centre review!');
+      renderActiveTab();
+    }
+
+    // ==================== STUDENT: 7. CHALLENGES & LEADERBOARD ====================
+    function renderChallenges(el, stu) {
+      const m = computeFitnessMetrics(stu);
+      const allStudents = getStudents().filter(s => s.leaderboardOptIn);
+      const ranked = allStudents.map(s => ({
+        alias: s.id === stu.id ? `${s.fullName.split(' ')[0]} (You)` : `Athlete #${s.matric.slice(-4)}`,
+        score: computeFitnessMetrics(s).avgScore
+      })).sort((a, b) => b.score - a.score);
+
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${[
+              { title: '20-Second Squat Sprint', goal: 'Complete 18+ squats in SmartFit', done: m.bestSquat >= 18 },
+              { title: 'Core Plank Endurance', goal: 'Hold plank for 45+ seconds', done: m.bestPlank >= 45 },
+              { title: 'Personal Best Breaker', goal: 'Log 3+ SmartFit assessments', done: m.count >= 3 },
+              { title: 'Weekly Consistency', goal: 'Reach 75+ Fitness Index', done: m.avgScore >= 75 }
+            ].map(ch => `
+              <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border ${ch.done ? 'border-emerald-500' : 'border-slate-200 dark:border-navy-700'} shadow-sm space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold uppercase ${ch.done ? 'text-emerald-500' : 'text-slate-400'}">${ch.done ? 'Completed ✓' : 'In Progress'}</span>
+                </div>
+                <h4 class="font-bold text-base">${ch.title}</h4>
+                <p class="text-xs text-slate-500 dark:text-slate-400">${ch.goal}</p>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="lg:col-span-5 bg-white dark:bg-navy-900 rounded-3xl p-6 border border-slate-200 dark:border-navy-700 shadow-sm space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-extrabold text-base">Anonymous Leaderboard</h3>
+              <label class="flex items-center gap-1.5 text-xs cursor-pointer">
+                <input type="checkbox" ${stu.leaderboardOptIn ? 'checked' : ''} onchange="SamsApp.toggleLeaderboardOptIn(this.checked)" />
+                <span>Opt-in</span>
+              </label>
+            </div>
+            <div class="space-y-2">
+              ${ranked.map((r, i) => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-navy-950 text-xs">
+                  <span class="font-bold">#${i + 1} ${r.alias}</span>
+                  <span class="font-black text-emerald-500">${r.score} pts</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleLeaderboardOptIn(val) {
+      const students = getStudents();
+      const idx = students.findIndex(s => s.id === state.session.userId);
+      if (idx !== -1) {
+        students[idx].leaderboardOptIn = val;
+        saveStudents(students);
+        renderActiveTab();
+      }
+    }
+
+    // ==================== STUDENT: 8. PROFILE ====================
+    function renderStudentProfile(el, stu) {
+      const { val, cat } = calcBMI(stu.height, stu.weight);
+      el.innerHTML = `
+        <form onsubmit="SamsApp.updateProfile(event)" class="max-w-2xl bg-white dark:bg-navy-900 rounded-3xl p-6 border border-slate-200 dark:border-navy-700 shadow-sm space-y-4">
+          <h3 class="font-extrabold text-lg">Athlete Profile &amp; Physical Metrics</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div><label class="font-bold text-slate-500">Full Name</label><input id="profName" value="${stu.fullName}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700" /></div>
+            <div><label class="font-bold text-slate-500">Matric Number</label><input value="${stu.matric}" disabled class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-navy-800 opacity-70" /></div>
+            <div><label class="font-bold text-slate-500">Height (cm)</label><input type="number" id="profHeight" value="${stu.height}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700" /></div>
+            <div><label class="font-bold text-slate-500">Weight (kg)</label><input type="number" id="profWeight" value="${stu.weight}" class="mt-1 w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700" /></div>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-500/10 text-emerald-500 text-xs font-bold">Calculated BMI: ${val} (${cat}) &bull; Registration Status: ${stu.approvalStatus}</div>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-electric-500 text-white text-xs font-bold">Save Changes</button>
+        </form>
+      `;
+    }
+
+    function updateProfile(e) {
+      e.preventDefault();
+      const students = getStudents();
+      const idx = students.findIndex(s => s.id === state.session.userId);
+      if (idx !== -1) {
+        students[idx].fullName = document.getElementById('profName').value.trim();
+        students[idx].height = parseFloat(document.getElementById('profHeight').value);
+        students[idx].weight = parseFloat(document.getElementById('profWeight').value);
+        saveStudents(students);
+        showToast('Profile updated!');
+        renderActiveTab();
+      }
+    }
+
+    // ==================== ADMINISTRATOR DASHBOARD ====================
+    function renderAdminOverview(el) {
+      const students = getStudents();
+      const pending = students.filter(s => s.approvalStatus === 'Pending').length;
+      const approved = students.filter(s => s.approvalStatus === 'Approved').length;
+      const totalAssess = students.reduce((acc, s) => acc + s.assessments.length, 0);
+
+      el.innerHTML = `
+        <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-600 dark:text-amber-400 font-semibold">
+          Demonstration Mode: Showing localStorage records (Fictional Demo Athletes + Newly Registered Local Athletes).
+        </div>
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700"><p class="text-xs text-slate-500 uppercase font-bold">Total Students</p><p class="text-3xl font-black text-electric-500 mt-1">${students.length}</p></div>
+          <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700"><p class="text-xs text-slate-500 uppercase font-bold">Pending Approval</p><p class="text-3xl font-black text-amber-500 mt-1">${pending}</p></div>
+          <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700"><p class="text-xs text-slate-500 uppercase font-bold">Approved Athletes</p><p class="text-3xl font-black text-emerald-500 mt-1">${approved}</p></div>
+          <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700"><p class="text-xs text-slate-500 uppercase font-bold">Assessments</p><p class="text-3xl font-black text-purple-500 mt-1">${totalAssess}</p></div>
+        </div>
+        <div class="bg-white dark:bg-navy-900 rounded-3xl p-6 border border-slate-200 dark:border-navy-700">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <h3 class="font-extrabold text-base">Sport Distribution Analytics</h3>
+            <button onclick="SamsApp.exportAdminCSV()" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold">Export All Data to CSV (Excel / SPSS)</button>
+          </div>
+          <div class="h-64"><canvas id="adminOverviewChart"></canvas></div>
+        </div>
+      `;
+
+      const sportCounts = {};
+      students.forEach(s => {
+        const sp = s.preferredSport || 'Unassigned';
+        sportCounts[sp] = (sportCounts[sp] || 0) + 1;
+      });
+      state.charts.adminOv = new Chart(document.getElementById('adminOverviewChart'), {
+        type: 'bar',
+        data: { labels: Object.keys(sportCounts), datasets: [{ label: 'Athletes', data: Object.values(sportCounts), backgroundColor: '#0EA5E9', borderRadius: 8 }] },
+        options: { responsive: true, maintainAspectRatio: false }
+      });
+    }
+
+    function renderAdminAthletes(el) {
+      const students = getStudents();
+      el.innerHTML = `
+        <div class="bg-white dark:bg-navy-900 rounded-3xl p-6 border border-slate-200 dark:border-navy-700 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <h3 class="font-extrabold text-lg">Student-Athlete Management</h3>
+            <input type="text" id="adminSearchInput" oninput="SamsApp.filterAdminAthletes()" placeholder="Search name, matric, or faculty..." class="px-4 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-xs outline-none w-full sm:w-64" />
+          </div>
+          <div id="adminAthleteList" class="space-y-3"></div>
+        </div>
+      `;
+      renderAdminAthleteRows(students);
+    }
+
+    function filterAdminAthletes() {
+      const q = document.getElementById('adminSearchInput').value.toLowerCase();
+      const filtered = getStudents().filter(s => s.fullName.toLowerCase().includes(q) || s.matric.toLowerCase().includes(q) || s.faculty.toLowerCase().includes(q));
+      renderAdminAthleteRows(filtered);
+    }
+
+    function renderAdminAthleteRows(list) {
+      const box = document.getElementById('adminAthleteList');
+      if (!box) return;
+      box.innerHTML = list.map(s => {
+        const topRec = computeSportRecommendations(s)[0]?.name || s.preferredSport;
+        const m = computeFitnessMetrics(s);
+        return `
+          <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-800 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2">
+                <h4 class="font-bold text-sm">${s.fullName}</h4>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${s.isDemo ? 'bg-amber-500/15 text-amber-500' : 'bg-electric-500/15 text-electric-500'}">${s.isDemo ? 'DEMO RECORD' : 'NEW RECORD'}</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold ${s.approvalStatus === 'Approved' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-rose-500/15 text-rose-500'}">${s.approvalStatus}</span>
+              </div>
+              <p class="text-xs text-slate-500">${s.matric} &bull; ${s.faculty} &bull; Score: <strong>${m.avgScore}/100</strong> &bull; Recommended: <strong class="text-emerald-500">${topRec}</strong></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select onchange="SamsApp.assignFinalSport('${s.id}', this.value)" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-700 text-xs">
+                <option value="Pending Assignment">Assign Sport...</option>
+                ${SPORTS_CATALOG.map(sp => `<option value="${sp.name}" ${s.assignedSport === sp.name ? 'selected' : ''}>${sp.name}</option>`).join('')}
+              </select>
+              <button onclick="SamsApp.setAthleteApproval('${s.id}', 'Approved')" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-white text-xs font-bold">Approve</button>
+              <button onclick="SamsApp.setAthleteApproval('${s.id}', 'Rejected')" class="px-3 py-1.5 rounded-lg bg-rose-500 text-white text-xs font-bold">Reject</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function setAthleteApproval(id, status) {
+      const list = getStudents();
+      const idx = list.findIndex(s => s.id === id);
+      if (idx !== -1) { list[idx].approvalStatus = status; saveStudents(list); showToast(`Status updated to ${status}`); filterAdminAthletes(); }
+    }
+
+    function assignFinalSport(id, sport) {
+      const list = getStudents();
+      const idx = list.findIndex(s => s.id === id);
+      if (idx !== -1) { list[idx].assignedSport = sport; saveStudents(list); showToast(`Assigned ${sport}`); }
+    }
+
+    function renderAdminEvents(el) {
+      const events = getEvents();
+      el.innerHTML = `
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <form onsubmit="SamsApp.createAdminEvent(event)" class="lg:col-span-5 bg-white dark:bg-navy-900 rounded-3xl p-6 border border-slate-200 dark:border-navy-700 space-y-3">
+            <h3 class="font-extrabold text-base">Create Sports Event / Schedule</h3>
+            <input id="evTitle" required placeholder="Event Title" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-xs" />
+            <div class="grid grid-cols-2 gap-2">
+              <select id="evType" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-xs"><option>Competition</option><option>Training</option><option>Recruitment</option></select>
+              <input id="evSport" required placeholder="Sport (e.g. Futsal)" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="date" id="evDate" required class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-xs" />
+              <input id="evTime" required placeholder="09:00 AM" class="px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-xs" />
+            </div>
+            <input id="evVenue" required placeholder="Venue" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-xs" />
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-500 text-white font-bold text-xs">Publish Event</button>
+          </form>
+
+          <div class="lg:col-span-7 space-y-3">
+            <h3 class="font-extrabold text-base">Published Events</h3>
+            ${events.map(ev => `
+              <div class="bg-white dark:bg-navy-900 rounded-2xl p-4 border border-slate-200 dark:border-navy-700 flex items-center justify-between gap-3">
+                <div>
+                  <h4 class="font-bold text-sm">${ev.title}</h4>
+                  <p class="text-xs text-slate-500">${ev.date} &bull; ${ev.venue} &bull; Registered: ${ev.registeredMatric.length}</p>
+                </div>
+                <button onclick="SamsApp.deleteAdminEvent('${ev.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500/15 text-rose-500 text-xs font-bold">Remove</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function createAdminEvent(e) {
+      e.preventDefault();
+      const events = getEvents();
+      events.unshift({
+        id: 'ev_' + Date.now(),
+        title: document.getElementById('evTitle').value.trim(),
+        type: document.getElementById('evType').value,
+        sport: document.getElementById('evSport').value.trim(),
+        date: document.getElementById('evDate').value,
+        time: document.getElementById('evTime').value.trim(),
+        venue: document.getElementById('evVenue').value.trim(),
+        registeredMatric: []
+      });
+      saveEvents(events);
+      showToast('Event published!');
+      renderActiveTab();
+    }
+
+    function deleteAdminEvent(id) {
+      saveEvents(getEvents().filter(e => e.id !== id));
+      showToast('Event removed.', 'info');
+      renderActiveTab();
+    }
+
+    function renderAdminExcuses(el) {
+      const excuses = getExcuses();
+      el.innerHTML = `
+        <div class="space-y-3">
+          <h3 class="font-extrabold text-lg">Academic Excuse Verification Queue</h3>
+          ${excuses.map(x => `
+            <div class="bg-white dark:bg-navy-900 rounded-2xl p-5 border border-slate-200 dark:border-navy-700 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h4 class="font-bold text-sm">${x.studentName} (${x.matric})</h4>
+                  <p class="text-xs text-slate-500">${x.competition} &bull; ${x.dates} &bull; Courses: ${x.courses}</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-bold ${x.status === 'Approved' ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500'}">${x.status}</span>
+              </div>
+              <p class="text-xs">${x.reason}</p>
+              <div class="flex flex-wrap gap-2">
+                <input id="fb_${x.id}" value="${x.adminFeedback || ''}" placeholder="Admin feedback..." class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-navy-700 text-xs" />
+                <button onclick="SamsApp.reviewExcuse('${x.id}', 'Approved')" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-white text-xs font-bold">Approve</button>
+                <button onclick="SamsApp.reviewExcuse('${x.id}', 'Rejected')" class="px-3 py-1.5 rounded-lg bg-rose-500 text-white text-xs font-bold">Reject</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function reviewExcuse(id, status) {
+      const list = getExcuses();
+      const idx = list.findIndex(x => x.id === id);
+      if (idx !== -1) {
+        list[idx].status = status;
+        list[idx].adminFeedback = document.getElementById(`fb_${id}`).value.trim();
+        saveExcuses(list);
+        showToast(`Request marked as ${status}`);
+        renderActiveTab();
+      }
+    }
+
+    // ==================== CSV EXPORTS (SPSS-READY) ====================
+    function triggerCSVDownload(filename, rows) {
+      const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+      showToast(`Exported ${filename}`);
+    }
+
+    function exportStudentCSV() {
+      const stu = getCurrentStudent();
+      if (!stu) return;
+      const rows = [['Matric', 'Faculty', 'Date', 'Exercise', 'Reps', 'Duration_Sec', 'Mode', 'Fitness_Score']];
+      stu.assessments.forEach(a => rows.push([stu.matric, stu.faculty, a.date, a.exercise, a.reps, a.duration, a.mode, a.score]));
+      triggerCSVDownload(`SAMS360_${stu.matric}_SPSS.csv`, rows);
+    }
+
+    function exportAdminCSV() {
+      const rows = [['Student_ID', 'Matric', 'Faculty', 'Semester', 'BMI', 'Experience_Code', 'Preferred_Sport', 'Assigned_Sport', 'Approval_Status', 'Avg_Fitness_Score', 'Assessments_Count']];
+      getStudents().forEach(s => {
+        const bmi = calcBMI(s.height, s.weight).val;
+        const m = computeFitnessMetrics(s);
+        const expCode = s.experience === 'Competitive' ? 3 : s.experience === 'Intermediate' ? 2 : 1;
+        rows.push([s.id, s.matric, s.faculty, s.semester, bmi, expCode, s.preferredSport, s.assignedSport, s.approvalStatus, m.avgScore, m.count]);
+      });
+      triggerCSVDownload('SAMS360_All_Athletes_SPSS.csv', rows);
+    }
+
+    // ==================== SPECIAL FYP EXHIBITION MODE ====================
+    function enterExhibitionMode() {
+      document.getElementById('authGateView').classList.add('hidden');
+      document.getElementById('mainAppShell').classList.add('hidden');
+      document.getElementById('exhibitionView').classList.remove('hidden');
+      resetExhibition();
+    }
+
+    function exitExhibitionMode() {
+      stopExCamera();
+      clearInterval(state.exhibition.intervalId);
+      document.getElementById('exhibitionView').classList.add('hidden');
+      document.getElementById('authGateView').classList.remove('hidden');
+    }
+
+    function resetExhibition() {
+      stopExCamera();
+      clearInterval(state.exhibition.intervalId);
+      state.exhibition = { nickname: '', interests: [], reps: 0, skipped: false, timerSec: 20, intervalId: null, stream: null, squatStage: 'up', filteredAngle: 175 };
+      document.getElementById('exNickname').value = '';
+      document.getElementById('exStep1').classList.remove('hidden');
+      document.getElementById('exStep2').classList.add('hidden');
+      document.getElementById('exStep3').classList.add('hidden');
+      document.getElementById('exStepBar2').classList.replace('bg-emerald-500', 'bg-slate-200');
+      document.getElementById('exStepBar3').classList.replace('bg-emerald-500', 'bg-slate-200');
+    }
+
+    function exGoToStep2() {
+      const nick = document.getElementById('exNickname').value.trim();
+      if (!nick) { showToast('Please enter a nickname to continue!', 'error'); return; }
+      state.exhibition.nickname = nick;
+      state.exhibition.interests = Array.from(document.querySelectorAll('input[name="exInt"]:checked')).map(c => c.value);
+      document.getElementById('exStep1').classList.add('hidden');
+      document.getElementById('exStep2').classList.remove('hidden');
+      document.getElementById('exStepBar2').classList.replace('bg-slate-200', 'bg-emerald-500');
+      document.getElementById('exTimerDisplay').textContent = '20s';
+      document.getElementById('exRepDisplay').textContent = '0';
+    }
+
+    async function startExCamera() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        enableExManual();
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480 }, audio: false });
+        state.exhibition.stream = stream;
+        const vid = document.getElementById('exVideo');
+        const can = document.getElementById('exCanvas');
+        vid.srcObject = stream;
+        await vid.play();
+        vid.classList.remove('hidden');
+        can.classList.remove('hidden');
+        document.getElementById('exCamPlaceholder').classList.add('hidden');
+        initMediaPipeSquat(vid, can, (angle) => {
+          state.exhibition.filteredAngle = 0.28 * angle + 0.72 * state.exhibition.filteredAngle;
+          if (state.exhibition.filteredAngle < 105 && state.exhibition.squatStage === 'up') state.exhibition.squatStage = 'down';
+          else if (state.exhibition.filteredAngle > 155 && state.exhibition.squatStage === 'down') {
+            state.exhibition.squatStage = 'up';
+            state.exhibition.reps += 1;
+            document.getElementById('exRepDisplay').textContent = state.exhibition.reps;
+          }
+        });
+      } catch {
+        enableExManual();
+      }
+    }
+
+    function stopExCamera() {
+      if (state.exhibition.stream) {
+        state.exhibition.stream.getTracks().forEach(t => t.stop());
+        state.exhibition.stream = null;
+      }
+    }
+
+    function enableExManual() {
+      document.getElementById('exManualTapBtn').classList.remove('hidden');
+      showToast('Manual Tap Mode enabled!', 'info');
+    }
+
+    function exManualTap() {
+      state.exhibition.reps += 1;
+      document.getElementById('exRepDisplay').textContent = state.exhibition.reps;
+    }
+
+    function startExTimer() {
+      if (state.exhibition.intervalId) return;
+      state.exhibition.intervalId = setInterval(() => {
+        state.exhibition.timerSec -= 1;
+        document.getElementById('exTimerDisplay').textContent = `${state.exhibition.timerSec}s`;
+        if (state.exhibition.timerSec <= 0) finishExStep2();
+      }, 1000);
+    }
+
+    function exSkipPhysical() {
+      state.exhibition.skipped = true;
+      state.exhibition.reps = 0;
+      finishExStep2();
+    }
+
+    function finishExStep2() {
+      clearInterval(state.exhibition.intervalId);
+      stopExCamera();
+      const mockStu = {
+        interests: state.exhibition.interests,
+        experience: 'Beginner',
+        preferredSport: state.exhibition.interests[0] || 'Badminton',
+        assessments: [{ exercise: 'Squat', reps: state.exhibition.reps, duration: 20, score: Math.min(100, 50 + state.exhibition.reps * 2) }]
+      };
+      const top3 = computeSportRecommendations(mockStu);
+      document.getElementById('exStep2').classList.add('hidden');
+      document.getElementById('exStep3').classList.remove('hidden');
+      document.getElementById('exStepBar3').classList.replace('bg-slate-200', 'bg-emerald-500');
+
+      document.getElementById('exCardName').textContent = state.exhibition.nickname;
+      document.getElementById('exCardTopSport').textContent = top3[0].name;
+      document.getElementById('exCardReps').textContent = state.exhibition.skipped ? 'Skipped' : state.exhibition.reps;
+      document.getElementById('exCardBadge').textContent = state.exhibition.reps >= 15 ? 'Power Explorer' : 'Potential Explorer';
+
+      document.getElementById('exRecommendationsList').innerHTML = top3.map((r, i) => `
+        <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-navy-800 flex items-center justify-between">
+          <div>
+            <p class="font-extrabold text-sm">#${i + 1} ${r.name}</p>
+            <p class="text-xs text-slate-500">${r.desc}</p>
+          </div>
+          <span class="text-lg font-black text-emerald-500">${r.matchPct}%</span>
+        </div>
+      `).join('');
+
+      const recs = getExRecords();
+      recs.push({ nickname: state.exhibition.nickname, topSport: top3[0].name, reps: state.exhibition.reps, rating: 5 });
+      saveExRecords(recs);
+    }
+
+    function submitExFeedback(stars) {
+      const recs = getExRecords();
+      if (recs.length) { recs[recs.length - 1].rating = stars; saveExRecords(recs); }
+      showToast(`Thank you for your ${stars}-star feedback!`);
+    }
+
+    function toggleExhibitionStats() {
+      const panel = document.getElementById('exhibitionStatsPanel');
+      panel.classList.toggle('hidden');
+      if (!panel.classList.contains('hidden')) {
+        const recs = getExRecords();
+        document.getElementById('exStatVisitors').textContent = recs.length;
+        document.getElementById('exStatCompleted').textContent = recs.length;
+        const counts = {};
+        recs.forEach(r => counts[r.topSport] = (counts[r.topSport] || 0) + 1);
+        const top = Object.entries(counts).sort((a, b) => b[1] - a[1])[0];
+        document.getElementById('exStatTopSport').textContent = top ? top[0] : '-';
+        const avgR = recs.length ? (recs.reduce((a, b) => a + (b.rating || 5), 0) / recs.length).toFixed(1) : '-';
+        document.getElementById('exStatRating').textContent = `${avgR} ★`;
+
+        if (state.charts.exChart) state.charts.exChart.destroy();
+        state.charts.exChart = new Chart(document.getElementById('exhibitionChart'), {
+          type: 'doughnut',
+          data: { labels: Object.keys(counts), datasets: [{ data: Object.values(counts), backgroundColor: ['#10B981', '#0EA5E9', '#F59E0B', '#8B5CF6', '#EC4899'] }] },
+          options: { responsive: true, maintainAspectRatio: false }
+        });
+      }
+    }
+
+    // ==================== OFFLINE DOWNLOAD & FIREBASE CONFIG ====================
+    function downloadOfflineApp() {
+      const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([htmlContent], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'SAMS-360-Offline.html'; a.click();
+      URL.revokeObjectURL(url);
+      showToast('Offline HTML copy downloaded!');
+    }
+
+    function saveFirebaseConfig() {
+      try {
+        const parsed = JSON.parse(document.getElementById('firebaseConfigInput').value.trim());
+        localStorage.setItem(STORAGE_KEYS.FIREBASE_CFG, JSON.stringify(parsed));
+        closeModal('firebaseModal');
+        showToast('Firebase configuration saved locally.');
+      } catch {
+        showToast('Invalid JSON format.', 'error');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+
+    return {
+      toggleTheme, openModal, closeModal, switchAuthTab, previewRegBMI,
+      fillDemoStudent, handleStudentLogin, handleStudentRegister, handleAdminLogin, logout,
+      switchTab, selectSmartFitExercise, grantSmartFitCamera, useManualSimulationMode,
+      incrementManualRep, startSmartFitTimer, stopSmartFitTimer, resetSmartFit, saveSmartFitResult,
+      downloadCardImage, toggleEventReg, submitExcuse, toggleLeaderboardOptIn, updateProfile,
+      filterAdminAthletes, setAthleteApproval, assignFinalSport, createAdminEvent, deleteAdminEvent, reviewExcuse,
+      exportStudentCSV, exportAdminCSV,
+      enterExhibitionMode, exitExhibitionMode, resetExhibition, exGoToStep2, startExCamera, enableExManual,
+      exManualTap, startExTimer, exSkipPhysical, finishExStep2, submitExFeedback, toggleExhibitionStats,
+      downloadOfflineApp, saveFirebaseConfig
+    };
+  })();
+  </script>
+
+</body></html>
